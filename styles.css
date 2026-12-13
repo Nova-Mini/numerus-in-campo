@@ -2579,3 +2579,438 @@ footer { background: var(--bg-contact); }
   }
 }
 
+/* ========== Pass 16d: Fraunces headings + hero-safe + crossing-clear ==========
+   Keep Fraunces on section h2. Hero matches live 89a594b (desktop + mobile 2-line tag).
+   Art sized/masked like pass 15 (BAD 0 on writing/contact), contact court a bit clearer.
+   Brand Marcellus modest. No Bodoni. Light only. SQ ruled index. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/Fraunces.woff2") format("woff2"), url("assets/fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --serif-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --serif-body: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  /* One paper family — soft shifts, identity from type + clearer art */
+  --bg: #f2eee6;
+  --bg-soft: #ebe6dc;
+  --bg-hero: #e5d0ae;
+  --bg-about: #efe8db;
+  --bg-sq: #e5ecf2;
+  --bg-writing: #f4f0e8;
+  --bg-contact: #e8edf2;
+  --ink: #0a0e14;
+  --ink-2: #121820;
+  --gold: #543910;
+  --line: #bbae98;
+}
+
+/* Section display: Fraunces only */
+h2,
+.close h2,
+.sec-top h2 {
+  font-family: var(--serif-display);
+  font-weight: 560;
+  font-variation-settings: "SOFT" 32, "opsz" 72, "WONK" 0;
+  letter-spacing: -0.022em;
+  font-size: clamp(44px, 5.8vw, 86px);
+  line-height: 0.98;
+  color: var(--ink);
+}
+
+/* Hero tag: do NOT fight live metrics. Desktop one-line; mobile two-line via base CSS. */
+.tag {
+  font-family: var(--serif-body) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-variation-settings: normal !important;
+}
+.quote {
+  font-family: var(--serif-body);
+  font-variation-settings: normal;
+}
+
+.post h3,
+.cap h3,
+.links .val,
+.brand,
+.brand-mark h1 {
+  font-family: var(--serif-brand);
+}
+
+.hero { background-color: var(--bg-hero); }
+#about { background-color: var(--bg-about); }
+#sportsquant { background-color: var(--bg-sq); }
+#writing { background-color: var(--bg-writing); }
+.close { background-color: var(--bg-contact); }
+footer { background: var(--bg-contact); }
+
+#about, #sportsquant, #writing, .close {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+/* Hero backgrounds: exact live composition */
+.hero::before {
+  background: url("assets/bg-pitch-lines-hero.svg") calc(50% + 558px) center / 3400px auto no-repeat !important;
+  mix-blend-mode: multiply;
+  opacity: 1;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Undo any pass16 enlargements — restore pass15 art that was BAD 0, with clearer contact */
+#about::before {
+  background-image: url("assets/bg-pitch-lines-strong.svg") !important;
+  background-size: 2300px auto !important;
+  background-position: 82% 30% !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.35) 0%, transparent 8%, transparent 54%,
+    rgba(0,0,0,0.65) 66%, #000 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.35) 0%, transparent 8%, transparent 54%,
+    rgba(0,0,0,0.65) 66%, #000 100%
+  ) !important;
+}
+#about::after {
+  background: url("assets/bg-pitch-about-d-strong.svg") right 100px top 10px / 380px auto no-repeat !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+#sportsquant::before {
+  background-image: url("assets/bg-pitch-lines-strong.svg") !important;
+  background-size: 2200px auto !important;
+  background-position: 50% 0% !important;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 3%, transparent 6%,
+    transparent 94%, rgba(0,0,0,0.3) 97%, rgba(0,0,0,0.8) 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 3%, transparent 6%,
+    transparent 94%, rgba(0,0,0,0.3) 97%, rgba(0,0,0,0.8) 100%
+  ) !important;
+}
+#sportsquant::after {
+  background: url("assets/bg-pitch-about-d-strong.svg") right 260px top 12px / 300px auto no-repeat !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply;
+}
+
+#writing::before {
+  background-image: url("assets/bg-court-lines-strong.svg") !important;
+  background-size: 2200px auto !important;
+  background-position: 50% 22% !important;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 2.5%, transparent 4.5%,
+    transparent 95.5%, rgba(0,0,0,0.45) 97.5%, rgba(0,0,0,0.95) 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 2.5%, transparent 4.5%,
+    transparent 95.5%, rgba(0,0,0,0.45) 97.5%, rgba(0,0,0,0.95) 100%
+  ) !important;
+}
+#writing::after {
+  background: url("assets/bg-court-writing-d-strong.svg") right 340px top 10px / 500px auto no-repeat !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Contact: clearer than washed draft, pass15 position family, slightly larger */
+.close::before {
+  background-image: url("assets/bg-court-contact-strong.svg") !important;
+  background-size: 400px auto !important;
+  background-position: calc(50% + 80px) 40% !important;
+  mix-blend-mode: multiply;
+  opacity: 1 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Stronger editorial rules (style lift without new sections) */
+.sec-top {
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.posts {
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.post {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.close h2 {
+  font-family: var(--serif-display);
+  font-weight: 560;
+  font-variation-settings: "SOFT" 28, "opsz" 72, "WONK" 0;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.links {
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.links .val {
+  font-size: clamp(24px, 2.5vw, 34px);
+}
+
+@media (min-width: 1367px) {
+  #about::before { opacity: 1 !important; }
+}
+@media (min-width: 961px) and (max-width: 1366px) {
+  #about::before { opacity: 0 !important; }
+  #about::after {
+    background: url("assets/bg-pitch-about-d-strong.svg") right 100px top 10px / 380px auto no-repeat !important;
+  }
+}
+@media (min-width: 1200px) {
+  .close::before {
+    background-size: 400px auto !important;
+    background-position: calc(50% + 80px) 40% !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1199px) {
+  .close::before {
+    background-size: 180px auto !important;
+    background-position: calc(50% + 110px) 48% !important;
+  }
+  #writing::after {
+    background: url("assets/bg-court-writing-d-strong.svg") right 200px top 10px / 360px auto no-repeat !important;
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing::after {
+    background-image: url("assets/bg-court-writing-d-strong.svg"), url("assets/bg-court-edge-writing-t.svg") !important;
+    background-position: right 90px top 12px, right 0 bottom 40px !important;
+    background-size: 360px auto, 90px 420px !important;
+    background-repeat: no-repeat, no-repeat !important;
+  }
+  .close::before {
+    background-size: 170px auto !important;
+    background-position: calc(100% - 18px) 50% !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right-strong.svg") right 0 bottom 14% / 88px 52% no-repeat !important;
+  }
+}
+
+/* Mobile: restore LIVE tag metrics (2-line headline). Do not enlarge font. */
+@media (max-width: 720px) {
+  .tag {
+    margin-top: 22px !important;
+    font-size: clamp(20px, 5.4vw, 24px) !important;
+    line-height: 1.38 !important;
+    max-width: 17.5em !important;
+    white-space: normal !important;
+    letter-spacing: -0.014em !important;
+  }
+  .tag-tail {
+    display: block !important;
+    white-space: normal !important;
+  }
+  .hero::before {
+    background: url("assets/bg-pitch-hero-m.svg") center top / 100% auto no-repeat !important;
+  }
+  .sec-top h2,
+  h2 {
+    font-size: clamp(34px, 8.5vw, 42px);
+    font-variation-settings: "SOFT" 40, "opsz" 48, "WONK" 0;
+  }
+  #sportsquant .sec-top h2 {
+    font-family: var(--serif-display);
+    font-weight: 560;
+    white-space: nowrap;
+    font-size: clamp(30px, 7.4vw, 36px);
+    letter-spacing: -0.02em;
+  }
+  #writing::before {
+    background-image: url("assets/bg-court-writing-m-strong.svg") !important;
+    background-size: 460px 920px !important;
+    background-position: right top !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #writing::after { display: none !important; }
+  .close::before {
+    background-image: url("assets/bg-court-contact-m-strong.svg") !important;
+    background-size: 460px 560px !important;
+    background-position: right top !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #about::before {
+    background-image: url("assets/bg-pitch-lines-strong.svg") !important;
+    background-size: 1500px auto !important;
+    background-position: 78% 28% !important;
+    opacity: 1 !important;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 58%, rgba(0,0,0,0.85) 70%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 42%, transparent 50%, transparent 100%) !important;
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 58%, rgba(0,0,0,0.85) 70%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 42%, transparent 50%, transparent 100%) !important;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  #about::after { display: none !important; }
+  #sportsquant::before {
+    background-image: url("assets/bg-pitch-lines-strong.svg") !important;
+    background-size: 1200px auto !important;
+    background-position: 100% 40% !important;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 90%, rgba(0,0,0,0.65) 95%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 40%, #000 52%, #000 80%, transparent 90%) !important;
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 90%, rgba(0,0,0,0.65) 95%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 40%, #000 52%, #000 80%, transparent 90%) !important;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right-strong.svg") right -8px top 46% / 60px 36% no-repeat !important;
+  }
+  #sportsquant .cap h3,
+  #sportsquant .cap p {
+    max-width: calc(100% - 3.25rem);
+  }
+}
+
+/* Pass 16e: crossing clears + about mid-band only */
+#about::after {
+  /* default off — enabled only 961–1366 like pass 15 */
+  background: none !important;
+  opacity: 0 !important;
+}
+@media (min-width: 961px) and (max-width: 1366px) {
+  #about::before { opacity: 0 !important; }
+  #about::after {
+    background: url("assets/bg-pitch-about-d-strong.svg") right 100px top 10px / 380px auto no-repeat !important;
+    opacity: 1 !important;
+    mix-blend-mode: multiply;
+  }
+}
+@media (min-width: 1367px) {
+  #about::before { opacity: 1 !important; }
+  #about::after { background: none !important; opacity: 0 !important; }
+}
+
+/* Writing header court: keep in open header band only — mask bottom so list stays clear */
+#writing::after {
+  background: url("assets/bg-court-writing-d-strong.svg") right 340px top 10px / 500px auto no-repeat !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 78%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 78%) !important;
+}
+
+/* Mobile contact: keep art to the right of copy — mask left corridor */
+@media (max-width: 720px) {
+  .close::before {
+    background-image: url("assets/bg-court-contact-m-strong.svg") !important;
+    background-size: 420px 520px !important;
+    background-position: right -20px top 8% !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 68%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 68%) !important;
+  }
+  #writing::before {
+    background-image: url("assets/bg-court-writing-m-strong.svg") !important;
+    background-size: 420px 880px !important;
+    background-position: right -30px top !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 62%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 62%) !important;
+  }
+  #sportsquant::before {
+    /* keep right-edge only; clear title band */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 92%, rgba(0,0,0,0.7) 96%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 48%, #000 58%, #000 82%, transparent 92%) !important;
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 92%, rgba(0,0,0,0.7) 96%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 48%, #000 58%, #000 82%, transparent 92%) !important;
+  }
+}
+
+/* Pass 16f: clear remaining 768 crossings */
+@media (min-width: 721px) and (max-width: 960px) {
+  /* About: edge-only pitch; no art through body copy */
+  #about::before {
+    opacity: 1 !important;
+    background-image: url("assets/bg-pitch-lines-strong.svg") !important;
+    background-size: 1600px auto !important;
+    background-position: 100% 20% !important;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 72%, rgba(0,0,0,0.7) 84%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 48%, transparent 58%, transparent 100%) !important;
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 72%, rgba(0,0,0,0.7) 84%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 48%, transparent 58%, transparent 100%) !important;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  #about::after { background: none !important; opacity: 0 !important; }
+
+  /* Writing: header fragment stays right of title; no edge arc through heading */
+  #writing::before {
+    background-image: url("assets/bg-court-lines-strong.svg") !important;
+    background-size: 1800px auto !important;
+    background-position: 50% 20% !important;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.7) 0%, transparent 3%, transparent 96%, rgba(0,0,0,0.7) 99%, #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.7) 0%, transparent 3%, transparent 96%, rgba(0,0,0,0.7) 99%, #000 100%
+    ) !important;
+  }
+  #writing::after {
+    background-image: url("assets/bg-court-writing-d-strong.svg") !important;
+    background-position: right 40px top 8px !important;
+    background-size: 300px auto !important;
+    background-repeat: no-repeat !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 72%) !important;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 72%) !important;
+  }
+}
+
+/* Pass 16g: clear w768 writing idx "03" crossing */
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing::after {
+    /* Sit in open space under the sec-top rule, right side — clear of "03" and title */
+    background-image: url("assets/bg-court-writing-d-strong.svg") !important;
+    background-position: right 24px top 92px !important;
+    background-size: 280px auto !important;
+    background-repeat: no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 8%, #000 18%, #000 48%, transparent 70%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 8%, #000 18%, #000 48%, transparent 70%
+    ) !important;
+  }
+  #writing::before {
+    /* outer edges only; no header band */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.75) 0%, transparent 2.5%, transparent 97.5%, rgba(0,0,0,0.75) 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.75) 0%, transparent 2.5%, transparent 97.5%, rgba(0,0,0,0.75) 100%
+    ) !important;
+  }
+}
