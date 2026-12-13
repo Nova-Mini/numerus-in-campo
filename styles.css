@@ -244,10 +244,10 @@ button:focus-visible {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("assets/bg-pitch-lines-hero.svg") 0% center / 185% auto no-repeat;
+  /* Desktop: fixed scale so the open strip between the left penalty arc and the
+     centre circle sits under the brand and hero copy; no line is masked or cut */
+  background: url("assets/bg-pitch-lines-hero.svg") calc(50% + 558px) center / 3400px auto no-repeat;
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 470px 120px at 50% 38%, transparent 0 64%, #000 100%);
-  mask-image: radial-gradient(ellipse 470px 120px at 50% 38%, transparent 0 64%, #000 100%);
 }
 .brand-diamond {
   width: 7px;
@@ -829,11 +829,10 @@ footer {
 
 .hero {
   background-color: #e6d8c0;
-  background-image: url("assets/net_bg_visible.png");
+  background-image: url("assets/net_bg_calm.png");
   background-blend-mode: multiply, multiply;
-  /* Desktop: enlarge and anchor left so the halfway line sits right of the wordmark */
-  background-position: 0% center, center;
-  background-size: 185% auto, cover;
+  background-position: center;
+  background-size: cover;
   background-repeat: no-repeat, no-repeat;
 }
 .brand-diamond { background: #e2d4bb; box-shadow: 0 0 0 4px #e2d4bb; }
@@ -849,9 +848,9 @@ footer {
   }
   .hero { background-size: cover; background-position: center; }
   .hero::before {
-    background-size: cover;
-    background-position: 80% center;
-    -webkit-mask-image: radial-gradient(ellipse 170px 70px at 50% 24%, transparent 0 62%, #000 100%);
-    mask-image: radial-gradient(ellipse 170px 70px at 50% 24%, transparent 0 62%, #000 100%);
+    /* Mobile: open strip between the centre circle and the right penalty arc
+       sits under the copy, so the halfway line stays left of the brand */
+    background-size: 1900px auto;
+    background-position: calc(50% - 312px) center;
   }
 }
