@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 360" fill="none">
+  <!-- Court mark for lower-right pocket beside handles -->
+  <g stroke="#1a2430" stroke-opacity="0.36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="110" cy="160" r="120"/>
+    <circle cx="110" cy="160" r="6" fill="#1a2430" fill-opacity="0.28" stroke="none"/>
+    <line x1="110" y1="20" x2="110" y2="300"/>
+    <rect x="55" y="70" width="110" height="180" stroke-opacity="0.18"/>
+    <path d="M190 40 A80 80 0 0 0 190 280" stroke-opacity="0.2"/>
+  </g>
+</svg>
