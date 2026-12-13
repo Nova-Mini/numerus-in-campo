@@ -459,7 +459,7 @@ h2 {
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
-  background: rgba(251, 250, 248, 0.72);
+  background: rgba(255, 255, 255, 0.42);
   backdrop-filter: blur(2px);
 }
 
@@ -592,7 +592,7 @@ h2 {
 /* Contact */
 .close {
   max-width: calc(var(--max) + 2 * var(--pad));
-  margin: 40px auto 0;
+  margin: 0 auto;
   padding: clamp(64px, 8vw, 96px) var(--pad) clamp(56px, 7vw, 80px);
   border-top: 1px solid var(--line);
   display: grid;
@@ -750,7 +750,7 @@ footer {
   section, .close { scroll-margin-top: 72px; }
   section { padding: 56px var(--pad) 16px; }
   .sec-top { margin-bottom: 32px; padding-bottom: 18px; }
-  .close { margin-top: 24px; padding-top: 48px; padding-bottom: 48px; }
+  .close { margin-top: 0; padding-top: 48px; padding-bottom: 48px; }
 }
 
 @media print {
@@ -780,7 +780,7 @@ footer {
 }
 
 
-/* Background images — layered light photographic fields */
+/* Background images — visible imagery, distinct light section tones (multiply tint) */
 #about,
 #sportsquant,
 #writing,
@@ -791,56 +791,49 @@ footer {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  background-blend-mode: multiply;
 }
 #about {
-  background-color: var(--bg-about);
-  background-image:
-    linear-gradient(180deg, rgba(241,237,230,0.78) 0%, rgba(241,237,230,0.55) 48%, rgba(241,237,230,0.76) 100%),
-    url("assets/bg-pitch-photo.jpg");
+  background-color: #f1e8d8; /* warm ivory */
+  background-image: url("assets/bg-pitch-photo.jpg");
 }
 #sportsquant {
-  background-color: var(--bg-sq);
-  background-image:
-    linear-gradient(180deg, rgba(232,238,243,0.82) 0%, rgba(232,238,243,0.58) 45%, rgba(232,238,243,0.80) 100%),
-    url("assets/bg-pitch-photo.jpg");
+  background-color: #dde6ee; /* cool pale slate */
+  background-image: url("assets/bg-pitch-photo.jpg");
   background-position: center 35%;
 }
 #writing {
-  background-color: var(--bg-writing);
-  background-image:
-    linear-gradient(180deg, rgba(245,239,228,0.76) 0%, rgba(245,239,228,0.48) 48%, rgba(245,239,228,0.74) 100%),
-    url("assets/bg-court-photo.jpg");
+  background-color: #ece0c8; /* warm sand */
+  background-image: url("assets/bg-court-photo.jpg");
 }
 .close {
   position: relative;
-  background-color: var(--bg-contact);
-  background-image:
-    linear-gradient(180deg, rgba(232,227,218,0.80) 0%, rgba(232,227,218,0.55) 55%, rgba(232,227,218,0.82) 100%),
-    url("assets/bg-court-photo.jpg");
+  background-color: #e2ddd3; /* light stone */
+  background-image: url("assets/bg-court-photo.jpg");
   background-position: center 65%;
+}
+footer {
+  background: #e2ddd3;
 }
 
 .hero {
-  background-color: var(--bg-hero);
-  background-image:
-    linear-gradient(180deg, rgba(231,223,209,0.34) 0%, rgba(231,223,209,0.12) 42%, rgba(231,223,209,0.42) 100%),
-    url("assets/hero_pitch_net.jpg");
+  background-color: #e6d8c0;
+  background-image: url("assets/hero_pitch_net.jpg");
+  background-blend-mode: multiply;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
+.brand-diamond { background: #e2d4bb; box-shadow: 0 0 0 4px #e2d4bb; }
+
 @media (max-width: 720px) {
   #about, #sportsquant {
     background-position: center 42%;
-    background-size: auto 140%;
+    background-size: cover;
   }
   #writing, .close {
-    background-position: left center;
-    background-size: auto 120%;
+    background-position: 62% center;
+    background-size: cover;
   }
-}
-
-@media (max-width: 720px) {
-  /* Shift pitch center line left of the brand letters */
   .hero { background-position: 18% center; }
 }
