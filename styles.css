@@ -238,6 +238,17 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("assets/bg-pitch-lines-hero.svg") 0% center / 185% auto no-repeat;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 470px 120px at 50% 38%, transparent 0 64%, #000 100%);
+  mask-image: radial-gradient(ellipse 470px 120px at 50% 38%, transparent 0 64%, #000 100%);
+}
 .brand-diamond {
   width: 7px;
   height: 7px;
@@ -780,7 +791,7 @@ footer {
 }
 
 
-/* Background images — visible imagery, distinct light section tones (multiply tint) */
+/* Background images — crisp vector pitch/court lines on clean light section tones */
 #about,
 #sportsquant,
 #writing,
@@ -795,21 +806,21 @@ footer {
 }
 #about {
   background-color: #f1e8d8; /* warm ivory */
-  background-image: url("assets/bg-pitch-photo.jpg");
+  background-image: url("assets/bg-pitch-lines.svg");
 }
 #sportsquant {
   background-color: #dde6ee; /* cool pale slate */
-  background-image: url("assets/bg-pitch-photo.jpg");
+  background-image: url("assets/bg-pitch-lines.svg");
   background-position: center 35%;
 }
 #writing {
   background-color: #ece0c8; /* warm sand */
-  background-image: url("assets/bg-court-photo.jpg");
+  background-image: url("assets/bg-court-lines.svg");
 }
 .close {
   position: relative;
   background-color: #e2ddd3; /* light stone */
-  background-image: url("assets/bg-court-photo.jpg");
+  background-image: url("assets/bg-court-lines.svg");
   background-position: center 65%;
 }
 footer {
@@ -818,11 +829,12 @@ footer {
 
 .hero {
   background-color: #e6d8c0;
-  background-image: url("assets/hero_pitch_net.jpg");
-  background-blend-mode: multiply;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-image: url("assets/net_bg_visible.png");
+  background-blend-mode: multiply, multiply;
+  /* Desktop: enlarge and anchor left so the halfway line sits right of the wordmark */
+  background-position: 0% center, center;
+  background-size: 185% auto, cover;
+  background-repeat: no-repeat, no-repeat;
 }
 .brand-diamond { background: #e2d4bb; box-shadow: 0 0 0 4px #e2d4bb; }
 
@@ -834,7 +846,12 @@ footer {
   #writing, .close {
     background-position: 40% center;
     background-size: cover;
-    background-image: url("assets/bg-court-photo-mobile.jpg");
   }
-  .hero { background-position: 18% center; }
+  .hero { background-size: cover; background-position: center; }
+  .hero::before {
+    background-size: cover;
+    background-position: 80% center;
+    -webkit-mask-image: radial-gradient(ellipse 170px 70px at 50% 24%, transparent 0 62%, #000 100%);
+    mask-image: radial-gradient(ellipse 170px 70px at 50% 24%, transparent 0 62%, #000 100%);
+  }
 }
