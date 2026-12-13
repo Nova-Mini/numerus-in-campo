@@ -1712,3 +1712,446 @@ section {
   }
 }
 
+
+/* ========== Pass 14: designed surfaces (same structure) ==========
+   Keep approved layout/order. Change type roles, SQ from dashboard cards
+   to an editorial ruled index, clearer light palette, composed pitch/court. */
+
+:root {
+  --bg: #f2eee6;
+  --bg-soft: #ebe6dc;
+  --bg-hero: #e1cba7;
+  --bg-about: #f3e9d8;
+  --bg-sq: #c5d3e0;          /* soft blue paper, not a tinted dashboard */
+  --bg-writing: #faf8f3;     /* cool paper, not mustard, not About */
+  --bg-contact: #d0d7df;
+  --surface: #fbfaf7;
+  --ink: #0a0e14;
+  --ink-2: #121820;
+  --muted: #1c2630;
+  --muted-2: #24303c;
+  --faint: #5c554c;
+  --line: #c2b49c;
+  --line-soft: #d6cdbd;
+  --gold: #5a3f14;
+  --gold-soft: #6a4c1e;
+  --blue: #1f4f7a;
+  --pad: clamp(32px, 6.5vw, 88px);
+}
+
+/* Type system — three roles, one family feeling
+   1) Marcellus: brand, section titles, capability titles, post titles, contact vals
+   2) Instrument Serif: editorial accents only (hero tag, About lead)
+   3) Libre Franklin: nav, body, labels, metadata
+   No Bodoni. Brand size unchanged. */
+h2,
+.close h2,
+.cap h3,
+.post h3,
+.links .val,
+.marks span {
+  font-family: var(--serif-brand);
+}
+h2,
+.close h2 {
+  letter-spacing: -0.012em;
+  font-size: clamp(40px, 5.4vw, 78px);
+  line-height: 1.02;
+}
+.quote,
+.tag {
+  font-family: var(--serif-display);
+}
+.quote {
+  font-size: clamp(24px, 2.7vw, 34px);
+  letter-spacing: -0.014em;
+  line-height: 1.28;
+  max-width: 22em;
+}
+
+/* ---------- SportsQuant: editorial ruled index (not pale boxes) ---------- */
+.caps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(36px, 5vw, 72px);
+  row-gap: 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  background: transparent;
+  backdrop-filter: none;
+}
+.cap {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  column-gap: 1rem;
+  row-gap: 0.45rem;
+  align-items: start;
+  min-height: 0;
+  padding: 1.65rem 0.25rem 1.65rem 0;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none;
+}
+.cap:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.cap .n {
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding-top: 0.15rem;
+  font-family: var(--serif-brand);
+  font-size: clamp(22px, 2.1vw, 28px);
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.cap .n::after {
+  content: "";
+  display: block;
+  width: 1.35rem;
+  height: 1px;
+  margin-top: 0.7rem;
+  background: var(--gold);
+  opacity: 0.55;
+}
+.cap h3 {
+  font-family: var(--serif-brand);
+  font-size: clamp(20px, 1.85vw, 26px);
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.cap p {
+  grid-column: 2;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--muted-2);
+  max-width: 42ch;
+}
+.research {
+  margin-top: 0.5rem;
+  padding: 2.25rem 0 3.25rem;
+  border-bottom: none;
+  background: transparent;
+}
+.research .lab {
+  letter-spacing: 0.26em;
+}
+.syslead {
+  font-weight: 400;
+  max-width: 38rem;
+  margin-bottom: 2.75rem;
+}
+
+/* SQ pitch: composed in open header + side margins, not under the index text */
+#sportsquant::before {
+  background-image: url("assets/bg-pitch-lines.svg");
+  background-size: 1900px auto;
+  background-position: 50% 20%;
+  opacity: 1;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 4%, transparent 8%, transparent 92%, rgba(0,0,0,0.35) 96%, rgba(0,0,0,0.85) 100%),
+    linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0,0,0,0.5) 26%, #000 36%, #000 78%, rgba(0,0,0,0.4) 88%, transparent 96%);
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 4%, transparent 8%, transparent 92%, rgba(0,0,0,0.35) 96%, rgba(0,0,0,0.85) 100%),
+    linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0,0,0,0.5) 26%, #000 36%, #000 78%, rgba(0,0,0,0.4) 88%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+#sportsquant::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: url("assets/bg-pitch-about-d.svg") right 260px top 16px / 280px auto no-repeat;
+}
+
+/* Section rhythm — cinematic but same structure */
+section {
+  padding: clamp(92px, 11vw, 148px) var(--pad) 40px;
+}
+.sec-top {
+  padding-bottom: 1.85rem;
+  margin-bottom: 2.75rem;
+}
+.idx {
+  font-family: var(--serif-brand);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+}
+.post {
+  padding: 2.35rem 0;
+  background: transparent;
+}
+.post h3 {
+  font-size: clamp(21px, 2.25vw, 29px);
+}
+.close h2 {
+  font-size: clamp(46px, 6.8vw, 90px);
+  letter-spacing: -0.018em;
+}
+.close p { font-weight: 400; }
+
+#writing { background-color: var(--bg-writing); }
+#about { background-color: var(--bg-about); }
+#sportsquant { background-color: var(--bg-sq); }
+.close { background-color: var(--bg-contact); }
+.hero { background-color: var(--bg-hero); }
+
+/* Writing edges / header fragment — keep intentional, clear of text */
+#writing::before {
+  background-image: url("assets/bg-court-lines.svg");
+  background-size: 2000px auto;
+  background-position: 50% 30%;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 2.5%, transparent 4.5%,
+    transparent 95.5%, rgba(0,0,0,0.5) 97.5%, rgba(0,0,0,0.95) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 2.5%, transparent 4.5%,
+    transparent 95.5%, rgba(0,0,0,0.5) 97.5%, rgba(0,0,0,0.95) 100%
+  );
+}
+#writing::after {
+  background: url("assets/bg-court-writing-d.svg") right 340px top 14px / 460px auto no-repeat;
+}
+
+/* Contact court stays in the center gap */
+.close::before {
+  background-image: url("assets/bg-court-contact.svg");
+  background-size: 320px auto;
+  background-position: calc(50% + 100px) 48%;
+}
+
+/* About desktop right pitch (wide) */
+@media (min-width: 1367px) {
+  #about::before {
+    opacity: 1;
+    background-size: 2000px auto;
+    background-position: 78% 38%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.4) 0%, transparent 9%, transparent 58%,
+      rgba(0,0,0,0.7) 70%, #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.4) 0%, transparent 9%, transparent 58%,
+      rgba(0,0,0,0.7) 70%, #000 100%
+    );
+  }
+}
+@media (min-width: 961px) and (max-width: 1366px) {
+  #about::before { opacity: 0 !important; }
+  #about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    background: url("assets/bg-pitch-about-d.svg") right 110px top 14px / 330px auto no-repeat;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pitch-about-d.svg") right 200px top 16px / 240px auto no-repeat;
+  }
+}
+
+@media (max-width: 960px) {
+  .caps { grid-template-columns: 1fr; }
+  .cap { padding: 1.4rem 0; }
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right 0 bottom 12% / 90px 55% no-repeat;
+  }
+}
+
+@media (max-width: 720px) {
+  .sec-top h2 {
+    font-family: var(--serif-brand);
+    font-size: clamp(30px, 7.6vw, 38px);
+    letter-spacing: -0.014em;
+    white-space: normal;
+  }
+  /* Marcellus one-line for SQ at 390: keep ≤32px */
+  #sportsquant .sec-top h2 {
+    white-space: nowrap;
+    font-size: clamp(28px, 7.2vw, 32px);
+    letter-spacing: -0.02em;
+  }
+  .cap {
+    grid-template-columns: 2.6rem 1fr;
+    column-gap: 0.85rem;
+  }
+  .cap .n { font-size: 20px; }
+  .cap h3 { font-size: clamp(19px, 5vw, 22px); }
+  .cap p { font-size: 14px; }
+
+  #sportsquant::before {
+    background-size: 1200px auto;
+    background-position: 50% 10%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 78%, rgba(0,0,0,0.7) 88%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 30%, #000 42%, #000 78%, transparent 92%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 78%, rgba(0,0,0,0.7) 88%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 30%, #000 42%, #000 78%, transparent 92%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right 0 top 38% / 78px 48% no-repeat;
+  }
+
+  /* restore mobile writing/contact fragments */
+  #writing::before {
+    background-image: url("assets/bg-court-writing-m.svg");
+    background-size: 420px 860px;
+    background-position: right top;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-court-contact-m.svg");
+    background-size: 420px 520px;
+    background-position: right top;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #about::before {
+    background-size: 1400px auto;
+    background-position: 78% 30%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 60%, rgba(0,0,0,0.8) 70%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 42%, transparent 49%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 60%, rgba(0,0,0,0.8) 70%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 42%, transparent 49%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing::after {
+    background-image: url("assets/bg-court-writing-d.svg"), url("assets/bg-court-edge-writing-t.svg");
+    background-position: right 90px top 14px, right 0 bottom 40px;
+    background-size: 400px auto, 100px 440px;
+    background-repeat: no-repeat, no-repeat;
+  }
+  #about::before {
+    -webkit-mask-image:
+      linear-gradient(to right, rgba(0,0,0,0.45) 0%, transparent 9%, transparent 58%, rgba(0,0,0,0.7) 70%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 50%, transparent 57%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, rgba(0,0,0,0.45) 0%, transparent 9%, transparent 58%, rgba(0,0,0,0.7) 70%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 50%, transparent 57%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .close::before {
+    background-size: 340px auto;
+    background-position: calc(50% + 96px) 48%;
+  }
+}
+@media (min-width: 961px) and (max-width: 1199px) {
+  .close::before {
+    background-size: 150px auto;
+    background-position: calc(50% + 118px) 50%;
+  }
+}
+
+
+/* Pass 14b: clear SQ/contact crossings after ruled-index restyle */
+#sportsquant::before {
+  /* narrower side bands only — no mid-field through the index */
+  background-size: 2000px auto;
+  background-position: 50% 8%;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 2%, transparent 4%,
+    transparent 96%, rgba(0,0,0,0.25) 98%, rgba(0,0,0,0.75) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 2%, transparent 4%,
+    transparent 96%, rgba(0,0,0,0.25) 98%, rgba(0,0,0,0.75) 100%
+  );
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+#sportsquant::after {
+  /* header fragment only, left of the idx */
+  background: url("assets/bg-pitch-about-d.svg") right 280px top 18px / 260px auto no-repeat;
+}
+@media (min-width: 961px) and (max-width: 1366px) {
+  #sportsquant::after {
+    background: url("assets/bg-pitch-about-d.svg") right 210px top 16px / 220px auto no-repeat;
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right 0 bottom 18% / 72px 48% no-repeat;
+  }
+  .close::before {
+    background-size: 140px auto;
+    background-position: calc(100% - 8px) 70%;
+  }
+}
+@media (max-width: 720px) {
+  #sportsquant::before {
+    /* whisper on the far right only, beside the list, below the lead */
+    background-image: url("assets/bg-pitch-lines.svg");
+    background-size: 1100px auto;
+    background-position: 100% 40%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 88%, rgba(0,0,0,0.55) 94%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 36%, #000 48%, #000 82%, transparent 92%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 88%, rgba(0,0,0,0.55) 94%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 36%, #000 48%, #000 82%, transparent 92%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right -6px top 44% / 64px 40% no-repeat;
+  }
+}
+
+
+/* Pass 14c: reserve a right gutter on mobile SQ so edge pitch stays off copy */
+@media (max-width: 720px) {
+  #sportsquant .cap h3,
+  #sportsquant .cap p {
+    max-width: calc(100% - 3.25rem);
+  }
+  #sportsquant::before {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 90%, rgba(0,0,0,0.6) 95%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 40%, #000 52%, #000 80%, transparent 90%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 90%, rgba(0,0,0,0.6) 95%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, transparent 40%, #000 52%, #000 80%, transparent 90%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right -10px top 46% / 58px 36% no-repeat;
+  }
+}
+
