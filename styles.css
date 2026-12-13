@@ -44,8 +44,8 @@
   --bg-hero: #e0cba8;
   --bg-about: #f2e6d0;
   --bg-sq: #a9c2d9;
-  --bg-writing: #d8b56a;
-  --bg-contact: #b0becf;
+  --bg-writing: #efe4cf;
+  --bg-contact: #c5ced8;
   --surface: #fbfaf8;
   --surface-2: #f1ece4;
   --ink: #04080e;
@@ -514,11 +514,10 @@ h2 {
   justify-content: space-between;
   gap: 32px;
   align-items: center;
-  padding: 40px 22px 56px;
-  margin: 0 -22px;
+  padding: 40px 0 56px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
-  background: rgba(244, 248, 251, 0.82);
+  background: transparent;
 }
 
 .research .lab {
@@ -549,23 +548,16 @@ h2 {
 }
 
 /* Writing */
-.posts {
-  padding: 8px 0 16px;
-  background: transparent;
-}
-.posts .post:first-child {
-  border-top: 1px solid var(--line);
-}
+.posts { padding-bottom: 8px; }
 
 .post {
   display: grid;
   grid-template-columns: 132px 1fr auto;
   gap: 28px;
   align-items: baseline;
-  padding: 28px 22px;
-  margin: 0 -22px;
+  padding: 32px 0;
   border-bottom: 1px solid var(--line);
-  background: #fbf7ec;
+  background: transparent;
 }
 .post:hover h3 { color: var(--gold); }
 
@@ -880,49 +872,48 @@ footer {
 }
 #writing::before {
   background-image: url("assets/bg-court-lines.svg");
-  background-size: 1900px auto;
-  background-position: 50% 40%;
+  background-size: 2000px auto;
+  background-position: 50% 30%;
   opacity: 1;
   -webkit-mask-image: linear-gradient(
     to right,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,0.8) 7%,
-    transparent 13%,
-    transparent 87%,
-    rgba(0,0,0,0.8) 93%,
-    rgba(0,0,0,1) 100%
+    rgba(0,0,0,0.9) 0%,
+    rgba(0,0,0,0.45) 5%,
+    transparent 10%,
+    transparent 90%,
+    rgba(0,0,0,0.45) 95%,
+    rgba(0,0,0,0.9) 100%
   );
   mask-image: linear-gradient(
     to right,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,0.8) 7%,
-    transparent 13%,
-    transparent 87%,
-    rgba(0,0,0,0.8) 93%,
-    rgba(0,0,0,1) 100%
+    rgba(0,0,0,0.9) 0%,
+    rgba(0,0,0,0.45) 5%,
+    transparent 10%,
+    transparent 90%,
+    rgba(0,0,0,0.45) 95%,
+    rgba(0,0,0,0.9) 100%
   );
 }
 .close::before {
+  /* Heading+body span ~x80–930; keep court only in the right links column */
   background-image: url("assets/bg-court-lines.svg");
-  background-size: 2000px auto;
-  background-position: 50% 55%;
+  background-size: 1800px auto;
+  background-position: 108% 50%;
   opacity: 1;
   -webkit-mask-image: linear-gradient(
     to right,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,0.75) 8%,
-    transparent 15%,
-    transparent 85%,
-    rgba(0,0,0,0.75) 92%,
+    transparent 0%,
+    transparent 66%,
+    rgba(0,0,0,0.25) 72%,
+    rgba(0,0,0,0.8) 82%,
     rgba(0,0,0,1) 100%
   );
   mask-image: linear-gradient(
     to right,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,0.75) 8%,
-    transparent 15%,
-    transparent 85%,
-    rgba(0,0,0,0.75) 92%,
+    transparent 0%,
+    transparent 66%,
+    rgba(0,0,0,0.25) 72%,
+    rgba(0,0,0,0.8) 82%,
     rgba(0,0,0,1) 100%
   );
 }
@@ -984,38 +975,38 @@ footer {
     mask-composite: add;
   }
   #writing::before {
-    background-size: 1100px auto;
-    background-position: 50% 34%;
+    background-size: 1200px auto;
+    background-position: 50% 30%;
     -webkit-mask-image: linear-gradient(
       to right,
-      rgba(0,0,0,1) 0%,
-      transparent 14%,
-      transparent 86%,
-      rgba(0,0,0,1) 100%
+      rgba(0,0,0,0.9) 0%,
+      transparent 12%,
+      transparent 88%,
+      rgba(0,0,0,0.9) 100%
     );
     mask-image: linear-gradient(
       to right,
-      rgba(0,0,0,1) 0%,
-      transparent 14%,
-      transparent 86%,
-      rgba(0,0,0,1) 100%
+      rgba(0,0,0,0.9) 0%,
+      transparent 12%,
+      transparent 88%,
+      rgba(0,0,0,0.9) 100%
     );
   }
   .close::before {
-    background-size: 1000px auto;
-    background-position: 50% 55%;
+    background-size: 1100px auto;
+    background-position: 120% 40%;
     -webkit-mask-image: linear-gradient(
       to right,
-      rgba(0,0,0,1) 0%,
-      transparent 16%,
-      transparent 84%,
+      transparent 0%,
+      transparent 58%,
+      rgba(0,0,0,0.45) 72%,
       rgba(0,0,0,1) 100%
     );
     mask-image: linear-gradient(
       to right,
-      rgba(0,0,0,1) 0%,
-      transparent 16%,
-      transparent 84%,
+      transparent 0%,
+      transparent 58%,
+      rgba(0,0,0,0.45) 72%,
       rgba(0,0,0,1) 100%
     );
   }
