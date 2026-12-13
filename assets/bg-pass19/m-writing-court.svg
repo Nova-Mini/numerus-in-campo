@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" fill="none">
+  <!-- Stronger mobile writing half-court — readable in header + bottom pockets -->
+  <g stroke="#2a241c" stroke-opacity="0.40" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="10" width="200" height="276"/>
+    <rect x="55" y="10" width="110" height="108"/>
+    <circle cx="110" cy="118" r="78"/>
+    <circle cx="110" cy="32" r="7.5" fill="#2a241c" fill-opacity="0.30" stroke="none"/>
+    <path d="M18 10 Q110 128 202 10" stroke-opacity="0.26"/>
+  </g>
+</svg>
