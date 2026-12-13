@@ -52,18 +52,26 @@
 
 /* Numerus in Campo — personal site (high-end light editorial) */
 :root {
-  --bg: #fbfaf8;
-  --bg-soft: #f5f1ea;
-  --ink: #0f1621;
-  --ink-2: #1a2230;
-  --muted: #3a4350;
-  --muted-2: #5a6370;
-  --faint: #6e665c;
-  --line: #e6ddd0;
-  --line-soft: #efeae2;
-  --gold: #7a5e2e;
-  --gold-soft: #8d7040;
-  --blue: #3a6ea5;
+  /* Layered light surfaces — still light, not uniform white */
+  --bg: #f7f4ef;
+  --bg-soft: #efeae2;
+  --bg-hero: #e7dfd1;
+  --bg-about: #f1ede6;
+  --bg-sq: #e8eef3;
+  --bg-writing: #f5efe4;
+  --bg-contact: #e8e3da;
+  --surface: #fbfaf8;
+  --surface-2: #f4f1eb;
+  --ink: #0a1018;
+  --ink-2: #121a24;
+  --muted: #2f3844;
+  --muted-2: #4a5563;
+  --faint: #5f584f;
+  --line: #d9d0c3;
+  --line-soft: #e7e0d5;
+  --gold: #6f5428;
+  --gold-soft: #826636;
+  --blue: #2f6499;
   --max: 1280px;
   --pad: clamp(28px, 6vw, 80px);
   --serif-display: "Marcellus", "Palatino Linotype", Palatino, serif;
@@ -128,13 +136,14 @@ button:focus-visible {
   align-items: center;
   gap: 24px;
   padding: 24px var(--pad);
-  background: rgba(251, 250, 248, 0.9);
+  background: rgba(247, 244, 239, 0.88);
   backdrop-filter: blur(14px) saturate(1.1);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid transparent;
 }
 .site-header.is-scrolled {
-  border-bottom-color: var(--line-soft);
+  border-bottom-color: var(--line);
+  background: rgba(247, 244, 239, 0.94);
 }
 
 .brand {
@@ -189,7 +198,7 @@ button:focus-visible {
   font-family: var(--sans);
 }
 
-/* Hero — centered, spacious, Edd Webster calm */
+/* Hero — centered, spacious; background layered later */
 .hero {
   position: relative;
   min-height: min(92vh, 860px);
@@ -197,9 +206,6 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background:
-    linear-gradient(180deg, rgba(251,250,248,0.08) 0%, rgba(251,250,248,0.16) 48%, rgba(251,250,248,0.42) 100%),
-    var(--bg) url("assets/net_bg_visible.png") center / cover no-repeat;
   border-bottom: 1px solid var(--line-soft);
   overflow: hidden;
 }
@@ -214,23 +220,85 @@ button:focus-visible {
   max-width: 880px;
 }
 
-.hero h1 {
+/* Brand wordmark — designed mark, not a plain heading */
+.brand-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: min(640px, 92vw);
+}
+
+.brand-rule {
+  width: min(240px, 52vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(111,84,40,0.35) 12%, rgba(111,84,40,0.85) 50%, rgba(111,84,40,0.35) 88%, transparent 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-diamond {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  background: var(--bg-hero);
+  box-shadow: 0 0 0 4px var(--bg-hero);
+  flex-shrink: 0;
+}
+.brand-rule-bottom { opacity: 0.72; }
+.brand-rule-bottom .brand-diamond { width: 5px; height: 5px; }
+
+.brand-mark h1 {
   font-family: "Marcellus", "Palatino Linotype", Palatino, serif;
   font-weight: 400;
-  font-size: clamp(30px, 3.6vw, 44px);
-  line-height: 1.08;
-  letter-spacing: 0.12em;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.12;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink);
-  padding-left: 0.12em;
+  padding-left: 0.16em; /* optical balance for tracking */
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.28em;
+}
+
+.brand-mark .bm-main {
+  letter-spacing: 0.18em;
+}
+.brand-mark .bm-mid {
+  font-family: var(--serif-body);
+  font-style: italic;
+  font-size: 0.62em;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  font-weight: 400;
+  padding: 0 0.06em;
+  position: relative;
+  top: -0.04em;
+}
+
+.hero h1 {
+  /* kept for any residual selectors; brand-mark h1 is primary */
+  font-family: "Marcellus", "Palatino Linotype", Palatino, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.12;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
 .role {
-  margin-top: 20px;
+  margin-top: 22px;
   font-size: clamp(14px, 1.35vw, 17px);
-  color: #4a5260;
+  color: #3a4350;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: none;
 }
 
@@ -241,7 +309,7 @@ button:focus-visible {
   font-weight: 400;
   font-size: clamp(24px, 2.5vw, 32px);
   line-height: 1.35;
-  color: #1c2430;
+  color: var(--ink-2);
   max-width: min(760px, 92vw);
   letter-spacing: 0.005em;
 }
@@ -252,7 +320,7 @@ button:focus-visible {
   max-width: 560px;
   font-size: clamp(14.5px, 1.2vw, 16px);
   line-height: 1.8;
-  color: #6a717c;
+  color: var(--muted-2);
   font-weight: 300;
   letter-spacing: 0.01em;
 }
@@ -368,7 +436,7 @@ h2 {
 .about .copy p:not(.quote) {
   font-size: clamp(15.5px, 1.25vw, 17.5px);
   line-height: 1.8;
-  color: var(--muted);
+  color: var(--muted-2);
   font-weight: 300;
   max-width: 58ch;
 }
@@ -381,7 +449,7 @@ h2 {
   max-width: 720px;
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.8;
-  color: var(--muted);
+  color: var(--muted-2);
   font-weight: 300;
   margin-bottom: 48px;
 }
@@ -391,6 +459,8 @@ h2 {
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
+  background: rgba(251, 250, 248, 0.72);
+  backdrop-filter: blur(2px);
 }
 
 .cap {
@@ -400,7 +470,7 @@ h2 {
   border-bottom: 1px solid var(--line);
   transition: background 0.25s ease;
 }
-.cap:hover { background: rgba(245, 241, 234, 0.55); }
+.cap:hover { background: rgba(238, 241, 244, 0.85); }
 
 .cap .n {
   font-family: var(--serif-display);
@@ -638,12 +708,22 @@ footer {
     padding: 56px var(--pad) 64px;
     max-width: 100%;
   }
+  .brand-mark { gap: 12px; max-width: 100%; }
+  .brand-rule { width: min(168px, 48vw); }
+  .brand-diamond { width: 6px; height: 6px; }
+  .brand-mark h1,
   .hero h1 {
-    letter-spacing: 0.06em;
-    font-size: clamp(22px, 6.2vw, 28px);
+    letter-spacing: 0.1em;
+    font-size: clamp(20px, 5.4vw, 26px);
     max-width: none;
     white-space: nowrap;
-    padding-left: 0.06em;
+    padding-left: 0.1em;
+    gap: 0.18em;
+  }
+  .brand-mark .bm-main { letter-spacing: 0.12em; }
+  .brand-mark .bm-mid {
+    font-size: 0.58em;
+    letter-spacing: 0.16em;
   }
   .role { margin-top: 14px; font-size: 14px; letter-spacing: 0.06em; }
   .tag {
@@ -700,7 +780,7 @@ footer {
 }
 
 
-/* Background images — light photographic fields */
+/* Background images — layered light photographic fields */
 #about,
 #sportsquant,
 #writing,
@@ -713,33 +793,41 @@ footer {
   background-position: center;
 }
 #about {
+  background-color: var(--bg-about);
   background-image:
-    linear-gradient(180deg, rgba(251,250,248,0.42) 0%, rgba(251,250,248,0.22) 50%, rgba(251,250,248,0.40) 100%),
+    linear-gradient(180deg, rgba(241,237,230,0.78) 0%, rgba(241,237,230,0.55) 48%, rgba(241,237,230,0.76) 100%),
     url("assets/bg-pitch-photo.jpg");
 }
 #sportsquant {
+  background-color: var(--bg-sq);
   background-image:
-    linear-gradient(180deg, rgba(251,250,248,0.34) 0%, rgba(251,250,248,0.16) 45%, rgba(251,250,248,0.32) 100%),
+    linear-gradient(180deg, rgba(232,238,243,0.82) 0%, rgba(232,238,243,0.58) 45%, rgba(232,238,243,0.80) 100%),
     url("assets/bg-pitch-photo.jpg");
   background-position: center 35%;
 }
 #writing {
+  background-color: var(--bg-writing);
   background-image:
-    linear-gradient(180deg, rgba(251,250,248,0.28) 0%, rgba(251,250,248,0.12) 48%, rgba(251,250,248,0.26) 100%),
+    linear-gradient(180deg, rgba(245,239,228,0.76) 0%, rgba(245,239,228,0.48) 48%, rgba(245,239,228,0.74) 100%),
     url("assets/bg-court-photo.jpg");
 }
 .close {
   position: relative;
+  background-color: var(--bg-contact);
   background-image:
-    linear-gradient(180deg, rgba(251,250,248,0.36) 0%, rgba(251,250,248,0.18) 55%, rgba(251,250,248,0.40) 100%),
+    linear-gradient(180deg, rgba(232,227,218,0.80) 0%, rgba(232,227,218,0.55) 55%, rgba(232,227,218,0.82) 100%),
     url("assets/bg-court-photo.jpg");
   background-position: center 65%;
 }
 
 .hero {
-  background:
-    linear-gradient(180deg, rgba(251,250,248,0.10) 0%, rgba(251,250,248,0.04) 46%, rgba(251,250,248,0.16) 100%),
-    url("assets/hero_pitch_net.jpg") center / cover no-repeat;
+  background-color: var(--bg-hero);
+  background-image:
+    linear-gradient(180deg, rgba(231,223,209,0.34) 0%, rgba(231,223,209,0.12) 42%, rgba(231,223,209,0.42) 100%),
+    url("assets/hero_pitch_net.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 @media (max-width: 720px) {
   #about, #sportsquant {
@@ -753,5 +841,5 @@ footer {
 }
 
 @media (max-width: 720px) {
-  .hero { background-position: center, 28% center; }
+  .hero { background-position: 28% center; }
 }
