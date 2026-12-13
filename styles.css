@@ -1054,3 +1054,661 @@ h2 { letter-spacing: -0.005em; }
     mask-composite: intersect;
   }
 }
+
+/* ========== Pass 13: editorial character (not a line nudge) ==========
+   Goal: leave the quiet "tinted bands + thin drawings" feel. Keep the pass-12
+   crossing fixes. Brand size unchanged. No Bodoni. No dark backgrounds. */
+
+:root {
+  /* Distinct light section voices */
+  --bg-hero: #e0cba8;
+  --bg-about: #f0e3cb;
+  --bg-sq: #9fb9d1;
+  --bg-writing: #faf7f1; /* cool paper — not mustard, not About-beige */
+  --bg-contact: #bdc8d4;
+  --pad: clamp(32px, 6.5vw, 88px);
+  --ink: #03070c;
+  --ink-2: #081018;
+  --muted-2: #1e2936;
+  --gold: #543910;
+  --line: #c7b8a0;
+}
+
+/* Display headings: Instrument Serif at large sizes (editorial contrast + narrower
+   measure so mobile SQ stays one line). Mid titles stay Marcellus for even stroke. */
+h2,
+.close h2 {
+  font-family: var(--serif-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: clamp(42px, 5.8vw, 86px);
+  line-height: 0.98;
+}
+.cap h3,
+.post h3 {
+  font-family: var(--serif-brand);
+  letter-spacing: -0.01em;
+}
+
+/* About lead stays Instrument Serif (Marcellus widens into the pitch). */
+.quote {
+  font-family: var(--serif-body);
+  font-size: clamp(26px, 2.9vw, 36px);
+  line-height: 1.26;
+  margin-bottom: 28px;
+  letter-spacing: -0.015em;
+  max-width: 22em;
+}
+.about .copy p:not(.quote) {
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.78;
+  font-weight: 400;
+  max-width: 54ch;
+}
+.about .copy p + p { margin-top: 22px; }
+
+/* Cinematic section rhythm */
+section {
+  padding: clamp(88px, 11vw, 140px) var(--pad) 36px;
+}
+.sec-top {
+  padding-bottom: 34px;
+  margin-bottom: 56px;
+  border-bottom-color: color-mix(in srgb, var(--line) 85%, transparent);
+}
+.idx {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  padding-bottom: 10px;
+}
+.syslead {
+  font-size: clamp(16.5px, 1.4vw, 19px);
+  line-height: 1.75;
+  font-weight: 400;
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+/* SportsQuant cards: open editorial cells, pitch readable in the gaps */
+.caps { gap: 18px; }
+.cap {
+  min-height: 252px;
+  padding: 36px 30px 40px;
+  background: rgba(248, 251, 254, 0.68);
+  border: 1px solid rgba(55, 78, 102, 0.18);
+  box-shadow: none;
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
+.cap:hover {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10px 28px rgba(15, 22, 33, 0.05);
+}
+.cap .n {
+  font-family: var(--serif-display);
+  font-size: clamp(30px, 3vw, 40px);
+  color: var(--gold);
+  margin-bottom: 26px;
+}
+.cap h3 {
+  font-size: clamp(21px, 2.05vw, 27px);
+  margin-bottom: 16px;
+  line-height: 1.18;
+}
+.cap p {
+  font-size: 14.5px;
+  line-height: 1.72;
+  font-weight: 400;
+}
+.research {
+  padding: 48px 0 64px;
+}
+.research p {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Writing: list as editorial index, no panel, cool paper */
+#writing { background-color: var(--bg-writing); }
+.post {
+  padding: 40px 0;
+  gap: 32px;
+  border-bottom-color: color-mix(in srgb, var(--line) 80%, transparent);
+}
+.post .date {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  padding-top: 10px;
+}
+.post h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.22;
+}
+.post .kind {
+  margin-top: 12px;
+  letter-spacing: 0.2em;
+}
+.post .go {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+}
+
+/* Contact: larger closing statement */
+.close {
+  padding: clamp(88px, 10vw, 128px) max(var(--pad), calc((100% - var(--max)) / 2)) clamp(72px, 8vw, 96px);
+}
+.close h2 {
+  font-size: clamp(48px, 7.2vw, 96px);
+  letter-spacing: -0.022em;
+  line-height: 0.96;
+}
+.close p {
+  margin-top: 28px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  font-weight: 400;
+  max-width: 44ch;
+}
+.links .val {
+  font-size: clamp(24px, 2.5vw, 34px);
+  margin-top: 8px;
+}
+.links .block + .block { margin-top: 36px; }
+
+/* Background imagery: more present in open areas, keep pass-12 clear corridors */
+#about::before {
+  /* Stronger right-side pitch; left whisper only */
+  opacity: 1;
+  background-size: 2100px auto;
+  background-position: 80% 36%;
+}
+#sportsquant::before {
+  /* Pitch under the card grid — cards are translucent so it reads */
+  background-size: 1800px auto;
+  background-position: 50% -48px;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 28%,
+    rgba(0,0,0,0.55) 36%,
+    rgba(0,0,0,1) 46%,
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 28%,
+    rgba(0,0,0,0.55) 36%,
+    rgba(0,0,0,1) 46%,
+    rgba(0,0,0,1) 100%
+  );
+}
+#writing::before {
+  /* Side arcs a touch more present, still outside the dates / Read on X */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0.7) 4%,
+    transparent 7%,
+    transparent 93%,
+    rgba(0,0,0,0.7) 96%,
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0.7) 4%,
+    transparent 7%,
+    transparent 93%,
+    rgba(0,0,0,0.7) 96%,
+    rgba(0,0,0,1) 100%
+  );
+  background-size: 2100px auto;
+  background-position: 50% 28%;
+}
+#writing::after {
+  /* Larger intentional court fragment in the open header */
+  background: url("assets/bg-court-writing-d.svg") right 300px top 10px / 520px auto no-repeat;
+}
+.close::before {
+  background-size: 320px auto;
+  background-position: calc(50% + 100px) 48%;
+  opacity: 1;
+}
+
+/* Mobile: one-line SQ heading; keep crossing-safe art; stronger edge courts */
+@media (max-width: 720px) {
+  .sec-top {
+    margin-bottom: 40px;
+    padding-bottom: 22px;
+  }
+  .sec-top h2 {
+    font-family: var(--serif-display);
+    font-size: clamp(32px, 8vw, 40px);
+    letter-spacing: -0.018em;
+    line-height: 1.05;
+    text-wrap: unset;
+    white-space: normal;
+  }
+  /* "What the system does" — Instrument Serif fits one line through ~38px at 390 */
+  #sportsquant .sec-top h2 {
+    white-space: nowrap;
+    font-size: clamp(30px, 7.7vw, 36px);
+    letter-spacing: -0.02em;
+  }
+  #writing .sec-top h2,
+  #about .sec-top h2 {
+    white-space: normal;
+  }
+  .close h2 {
+    font-size: clamp(40px, 10vw, 52px);
+  }
+  .quote {
+    font-size: clamp(22px, 5.6vw, 28px);
+    max-width: none;
+  }
+  section {
+    padding: 64px var(--pad) 24px;
+  }
+  .cap {
+    background: rgba(248, 251, 254, 0.78);
+    min-height: 0;
+    padding: 26px 24px 28px;
+  }
+  .post { padding: 28px 0; }
+  .post h3 { font-size: clamp(20px, 5vw, 24px); }
+
+  /* Mobile SQ: let more pitch show around the stacked cards */
+  #sportsquant::before {
+    background-size: 1200px auto;
+    background-position: 50% 8%;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 16%,
+      rgba(0,0,0,0.55) 22%,
+      rgba(0,0,0,1) 30%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 16%,
+      rgba(0,0,0,0.55) 22%,
+      rgba(0,0,0,1) 30%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+  /* Keep mobile About / writing / contact crossing fixes; slightly stronger fragments */
+  #writing::before {
+    background-image: url("assets/bg-court-writing-m.svg");
+    background-size: 420px 860px;
+    background-position: right top;
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 1;
+  }
+  .close::before {
+    background-image: url("assets/bg-court-contact-m.svg");
+    background-size: 420px 520px;
+    background-position: right top;
+    opacity: 1;
+  }
+}
+
+/* Tablet writing: keep header fragment clear of "Selected writing" */
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing::after {
+    background-image: url("assets/bg-court-writing-d.svg"), url("assets/bg-court-edge-writing-t.svg");
+    background-position: right 70px top 12px, right 0 bottom 40px;
+    background-size: 400px auto, 110px 460px;
+    background-repeat: no-repeat, no-repeat;
+  }
+  .caps { gap: 14px; }
+  .cap { min-height: 220px; padding: 28px 22px 30px; }
+}
+
+/* Contact court sizing — keep gap placement, slightly larger drawing */
+@media (min-width: 961px) and (max-width: 1199px) {
+  .close::before {
+    background-size: 150px auto;
+    background-position: calc(50% + 118px) 50%;
+  }
+}
+@media (min-width: 1200px) {
+  .close::before {
+    background-size: 340px auto;
+    background-position: calc(50% + 96px) 48%;
+  }
+}
+
+/* About 961–1366: keep header pitch fragment (pass-12 fix), make it a bit larger */
+@media (min-width: 961px) and (max-width: 1366px) {
+  #about::after {
+    background: url("assets/bg-pitch-about-d.svg") right 90px top 8px / 380px auto no-repeat;
+  }
+}
+
+/* Desktop About ≥1367: keep the right-side pitch (working) */
+@media (min-width: 1367px) {
+  #about::before {
+    background-size: 2200px auto;
+    background-position: 82% 34%;
+  }
+}
+
+/* Face: slightly stronger presence */
+.face-wrap {
+  box-shadow: 0 20px 48px rgba(15, 22, 33, 0.1);
+}
+
+/* Keep body weight readable */
+.about .copy p:not(.quote),
+.syslead,
+.cap p,
+.research p,
+.close p,
+.sub {
+  font-weight: 400;
+}
+
+
+/* Pass 13b: undo crossings introduced by character pass */
+/* About 961–1366: pass13's global #about::before { opacity:1 } undid the header-only fragment */
+@media (min-width: 961px) and (max-width: 1366px) {
+  #about::before {
+    opacity: 0 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #about::after {
+    background: url("assets/bg-pitch-about-d.svg") right 110px top 14px / 330px auto no-repeat;
+  }
+}
+
+/* Writing edges: pull back — 7% band kissed dates / Read on X */
+#writing::before {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.5) 2.5%,
+    transparent 4.5%,
+    transparent 95.5%,
+    rgba(0,0,0,0.5) 97.5%,
+    rgba(0,0,0,0.95) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.5) 2.5%,
+    transparent 4.5%,
+    transparent 95.5%,
+    rgba(0,0,0,0.5) 97.5%,
+    rgba(0,0,0,0.95) 100%
+  );
+  background-size: 2000px auto;
+  background-position: 50% 30%;
+}
+#writing::after {
+  /* Keep intentional header court, but clear of "03" */
+  background: url("assets/bg-court-writing-d.svg") right 340px top 14px / 460px auto no-repeat;
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing::after {
+    background-image: url("assets/bg-court-writing-d.svg"), url("assets/bg-court-edge-writing-t.svg");
+    background-position: right 90px top 14px, right 0 bottom 40px;
+    background-size: 400px auto, 100px 440px;
+    background-repeat: no-repeat, no-repeat;
+  }
+}
+
+/* SportsQuant: opaque/near-opaque cards so pitch reads in gaps only, not through titles */
+.cap {
+  background: #f3f7fb;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(55, 78, 102, 0.16);
+  box-shadow: 0 6px 18px rgba(15, 22, 33, 0.035);
+}
+.cap:hover {
+  background: #eaf1f7;
+  box-shadow: 0 10px 28px rgba(15, 22, 33, 0.05);
+}
+@media (max-width: 720px) {
+  .cap {
+    background: #f3f7fb;
+  }
+}
+
+/* Pitch under cards starts lower so the lead paragraph stays clear; gaps still show it */
+#sportsquant::before {
+  background-size: 1700px auto;
+  background-position: 50% -72px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 38%,
+    rgba(0,0,0,0.45) 44%,
+    rgba(0,0,0,1) 52%,
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 38%,
+    rgba(0,0,0,0.45) 44%,
+    rgba(0,0,0,1) 52%,
+    rgba(0,0,0,1) 100%
+  );
+}
+@media (max-width: 720px) {
+  #sportsquant::before {
+    background-size: 1100px auto;
+    background-position: 50% 0%;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 24%,
+      rgba(0,0,0,0.5) 30%,
+      rgba(0,0,0,1) 38%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 24%,
+      rgba(0,0,0,0.5) 30%,
+      rgba(0,0,0,1) 38%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+}
+@media (min-width: 721px) {
+  #sportsquant::before { background-position: 50% -72px; }
+}
+
+/* Tablet stacked contact: keep court on the right, off the paragraph */
+@media (min-width: 721px) and (max-width: 960px) {
+  .close::before {
+    background-size: 160px auto;
+    background-position: calc(100% - 12px) 62%;
+  }
+}
+
+/* Desktop About ≥1367: keep right pitch, don't over-shift into bio */
+@media (min-width: 1367px) {
+  #about::before {
+    background-size: 2000px auto;
+    background-position: 78% 38%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.4) 0%,
+      transparent 9%,
+      transparent 58%,
+      rgba(0,0,0,0.7) 70%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.4) 0%,
+      transparent 9%,
+      transparent 58%,
+      rgba(0,0,0,0.7) 70%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+}
+
+
+/* Pass 13c: restore mobile writing/contact court after desktop writing mask override */
+@media (max-width: 720px) {
+  #writing::before {
+    background-image: url("assets/bg-court-writing-m.svg");
+    background-size: 420px 860px;
+    background-position: right top;
+    background-repeat: no-repeat;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    opacity: 1;
+  }
+  .close::before {
+    background-image: url("assets/bg-court-contact-m.svg");
+    background-size: 420px 520px;
+    background-position: right top;
+    background-repeat: no-repeat;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    opacity: 1;
+  }
+  /* Mobile SQ: more pitch in open gaps beside/around cards, still under opaque cards */
+  #sportsquant::before {
+    background-image: url("assets/bg-pitch-lines.svg");
+    background-size: 1300px auto;
+    background-position: 50% -20px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 20%,
+      rgba(0,0,0,0.55) 26%,
+      rgba(0,0,0,1) 34%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 20%,
+      rgba(0,0,0,0.55) 26%,
+      rgba(0,0,0,1) 34%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+}
+
+
+/* Pass 13d: intentional SportsQuant pitch in open header / mobile edge (cards stay opaque) */
+#sportsquant::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: url("assets/bg-pitch-about-d.svg") right 180px top 18px / 300px auto no-repeat;
+}
+.caps { gap: 20px; }
+
+/* Desktop: a bit more pitch readable in the gutters under the card band */
+@media (min-width: 721px) {
+  #sportsquant::before {
+    background-size: 1850px auto;
+    background-position: 50% -56px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 34%,
+      rgba(0,0,0,0.5) 42%,
+      rgba(0,0,0,1) 50%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 34%,
+      rgba(0,0,0,0.5) 42%,
+      rgba(0,0,0,1) 50%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+}
+
+@media (max-width: 720px) {
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right top / 96px 100% no-repeat;
+  }
+  #sportsquant::before {
+    background-size: 1400px auto;
+    background-position: 62% -10px;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 960px) {
+  #sportsquant::after {
+    background: url("assets/bg-pitch-about-d.svg") right 40px top 16px / 260px auto no-repeat;
+  }
+}
+
+
+/* Pass 13e: keep SQ header pitch clear of the "02 · SPORTSQUANT" index */
+#sportsquant::after {
+  background: url("assets/bg-pitch-about-d.svg") right 280px top 22px / 260px auto no-repeat;
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  /* Stacked: idx is under the title on the left; open area is right — but 768 hit the idx when right-anchored. Use a lower-right sideline strip instead. */
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right 0 bottom 80px / 88px 520px no-repeat;
+  }
+}
+@media (min-width: 961px) and (max-width: 1199px) {
+  #sportsquant::after {
+    background: url("assets/bg-pitch-about-d.svg") right 220px top 20px / 220px auto no-repeat;
+  }
+}
+
+
+/* Pass 13f: mobile SQ art stays below the heading band */
+@media (max-width: 720px) {
+  #sportsquant::before {
+    background-size: 1200px auto;
+    background-position: 50% 0%;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 28%,
+      rgba(0,0,0,0.5) 34%,
+      rgba(0,0,0,1) 42%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 28%,
+      rgba(0,0,0,0.5) 34%,
+      rgba(0,0,0,1) 42%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+  #sportsquant::after {
+    /* Right sideline only beside the stacked cards, below the lead */
+    background: url("assets/bg-pitch-edge-right.svg") right 0 bottom 60px / 84px 580px no-repeat;
+  }
+}
+
+
+/* Pass 13g: mobile SQ right strip ends above the research paragraph */
+@media (max-width: 720px) {
+  #sportsquant::after {
+    background: url("assets/bg-pitch-edge-right.svg") right 0 top 42% / 84px 52% no-repeat;
+  }
+}
+
