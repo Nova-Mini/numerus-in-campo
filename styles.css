@@ -841,5 +841,6 @@ footer {
 }
 
 @media (max-width: 720px) {
-  .hero { background-position: 28% center; }
+  /* Shift pitch center line left of the brand letters */
+  .hero { background-position: 18% center; }
 }
