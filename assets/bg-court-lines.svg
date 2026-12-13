@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
-  <g stroke="#6b5f50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.40">
+  <g stroke="#4f4538" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
     <rect x="60" y="46" width="1080" height="628"/>
     <line x1="600" y1="46" x2="600" y2="674"/>
     <circle cx="600" cy="360" r="78"/>

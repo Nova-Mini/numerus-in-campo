@@ -8,20 +8,6 @@
 
 /* Self-hosted fonts. SIL Open Font License 1.1 — see assets/fonts/OFL-*.txt */
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("assets/fonts/BodoniModa-Variable.woff2") format("woff2"), url("assets/fonts/BodoniModa-Variable.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  src: url("assets/fonts/BodoniModa-Italic-Variable.woff2") format("woff2"), url("assets/fonts/BodoniModa-Italic-Variable.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: "Instrument Serif";
   src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"), url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -52,29 +38,31 @@
 
 /* Numerus in Campo — personal site (high-end light editorial) */
 :root {
-  /* Layered light surfaces — still light, not uniform white */
-  --bg: #f7f4ef;
-  --bg-soft: #efeae2;
-  --bg-hero: #e7dfd1;
-  --bg-about: #f1ede6;
-  --bg-sq: #e8eef3;
-  --bg-writing: #f5efe4;
-  --bg-contact: #e8e3da;
+  /* Layered light surfaces — warmer / cooler section voices, still light */
+  --bg: #f3efe7;
+  --bg-soft: #ebe4d8;
+  --bg-hero: #e0cba8;
+  --bg-about: #f2e6d0;
+  --bg-sq: #a9c2d9;
+  --bg-writing: #d8b56a;
+  --bg-contact: #b0becf;
   --surface: #fbfaf8;
-  --surface-2: #f4f1eb;
-  --ink: #0a1018;
-  --ink-2: #121a24;
-  --muted: #2f3844;
-  --muted-2: #4a5563;
-  --faint: #5f584f;
-  --line: #d9d0c3;
-  --line-soft: #e7e0d5;
-  --gold: #6f5428;
-  --gold-soft: #826636;
-  --blue: #2f6499;
+  --surface-2: #f1ece4;
+  --ink: #04080e;
+  --ink-2: #0a121a;
+  --muted: #1a2430;
+  --muted-2: #273140;
+  --faint: #5a5146;
+  --line: #c4b59f;
+  --line-soft: #d9cfbf;
+  --gold: #5a3f14;
+  --gold-soft: #6e5224;
+  --blue: #1f4f7a;
   --max: 1280px;
   --pad: clamp(28px, 6vw, 80px);
-  --serif-display: "Marcellus", "Palatino Linotype", Palatino, serif;
+  /* Brand: Marcellus. Display + editorial body: Instrument Serif (no Bodoni). */
+  --serif-brand: "Marcellus", "Palatino Linotype", Palatino, serif;
+  --serif-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --serif-body: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 }
@@ -98,7 +86,7 @@ html {
 
 body {
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 400;
   background: var(--bg);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -266,7 +254,7 @@ button:focus-visible {
 .brand-rule-bottom .brand-diamond { width: 5px; height: 5px; }
 
 .brand-mark h1 {
-  font-family: "Marcellus", "Palatino Linotype", Palatino, serif;
+  font-family: var(--serif-brand);
   font-weight: 400;
   font-size: clamp(28px, 3.4vw, 42px);
   line-height: 1.12;
@@ -299,7 +287,7 @@ button:focus-visible {
 
 .hero h1 {
   /* kept for any residual selectors; brand-mark h1 is primary */
-  font-family: "Marcellus", "Palatino Linotype", Palatino, serif;
+  font-family: var(--serif-brand);
   font-weight: 400;
   font-size: clamp(28px, 3.4vw, 42px);
   line-height: 1.12;
@@ -309,24 +297,25 @@ button:focus-visible {
 }
 
 .role {
-  margin-top: 22px;
-  font-size: clamp(14px, 1.35vw, 17px);
-  color: #3a4350;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: none;
+  margin-top: 28px;
+  font-family: var(--sans);
+  font-size: clamp(12px, 1.1vw, 14px);
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
 }
 
 .tag {
-  margin-top: 32px;
+  margin-top: 34px;
   font-family: var(--serif-body);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(24px, 2.5vw, 32px);
-  line-height: 1.35;
-  color: var(--ink-2);
+  font-size: clamp(27px, 3.4vw, 42px);
+  line-height: 1.32;
+  color: var(--ink);
   max-width: min(760px, 92vw);
-  letter-spacing: 0.005em;
+  letter-spacing: -0.014em;
 }
 .tag-tail { white-space: nowrap; }
 
@@ -388,11 +377,10 @@ section {
 .sec-top h2 { min-width: 0; }
 
 .idx {
-  font-family: var(--serif-display);
-  font-weight: 500;
-  font-variation-settings: "opsz" 24, "wght" 500;
-  font-size: 14px;
-  letter-spacing: 0.22em;
+  font-family: var(--serif-brand);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.24em;
   color: var(--gold);
   white-space: nowrap;
   flex-shrink: 0;
@@ -402,12 +390,11 @@ section {
 h2 {
   font-family: var(--serif-display);
   font-weight: 400;
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 96, "wght" 420;
-  font-size: clamp(36px, 4.8vw, 60px);
-  line-height: 1.02;
+  font-optical-sizing: auto;
+  font-size: clamp(44px, 5.8vw, 76px);
+  line-height: 1.0;
   color: var(--ink);
-  letter-spacing: 0.005em;
+  letter-spacing: -0.022em;
 }
 
 /* About */
@@ -436,9 +423,9 @@ h2 {
 
 .quote {
   font-family: var(--serif-body);
-  font-size: clamp(22px, 2.4vw, 28px);
-  line-height: 1.35;
-  color: var(--ink-2);
+  font-size: clamp(23px, 2.5vw, 30px);
+  line-height: 1.32;
+  color: var(--ink);
   margin-bottom: 22px;
   font-weight: 400;
 }
@@ -472,20 +459,21 @@ h2 {
 .caps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.42);
-  backdrop-filter: blur(2px);
+  gap: 16px;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
 }
 
 .cap {
   min-height: 240px;
   padding: 32px 28px 36px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  transition: background 0.25s ease;
+  border: 1px solid var(--line);
+  background: #f4f8fb;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(15, 22, 33, 0.04);
 }
-.cap:hover { background: rgba(238, 241, 244, 0.85); }
+.cap:hover { background: #e8f0f6; }
 
 .cap .n {
   font-family: var(--serif-display);
@@ -526,9 +514,11 @@ h2 {
   justify-content: space-between;
   gap: 32px;
   align-items: center;
-  padding: 40px 0 56px;
+  padding: 40px 22px 56px;
+  margin: 0 -22px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
+  background: rgba(244, 248, 251, 0.82);
 }
 
 .research .lab {
@@ -552,22 +542,30 @@ h2 {
   gap: 32px;
 }
 .marks span {
-  font-family: var(--serif-display);
+  font-family: var(--serif-brand);
   font-size: clamp(22px, 2.2vw, 26px);
   color: var(--ink-2);
   letter-spacing: 0.08em;
 }
 
 /* Writing */
-.posts { padding-bottom: 8px; }
+.posts {
+  padding: 8px 0 16px;
+  background: transparent;
+}
+.posts .post:first-child {
+  border-top: 1px solid var(--line);
+}
 
 .post {
   display: grid;
   grid-template-columns: 132px 1fr auto;
   gap: 28px;
   align-items: baseline;
-  padding: 32px 0;
+  padding: 28px 22px;
+  margin: 0 -22px;
   border-bottom: 1px solid var(--line);
+  background: #fbf7ec;
 }
 .post:hover h3 { color: var(--gold); }
 
@@ -617,9 +615,8 @@ h2 {
 }
 
 .close h2 {
-  font-size: clamp(44px, 6.2vw, 76px);
-  letter-spacing: 0.002em;
-  font-variation-settings: "opsz" 96, "wght" 420;
+  font-size: clamp(44px, 6.4vw, 78px);
+  letter-spacing: -0.015em;
 }
 
 .close > div > .idx { margin-bottom: 16px; display: block; }
@@ -641,9 +638,8 @@ h2 {
   font-weight: 400;
 }
 .links .val {
-  font-family: var(--serif-display);
+  font-family: var(--serif-brand);
   font-weight: 400;
-  font-variation-settings: "opsz" 48, "wght" 420;
   font-size: clamp(22px, 2.3vw, 30px);
   color: var(--ink);
   margin-top: 6px;
@@ -760,6 +756,8 @@ footer {
     gap: 10px;
   }
   .cta a { width: 100%; text-align: center; padding: 12px 20px; }
+  .cta { margin-bottom: 56px; }
+  .hero { min-height: min(84vh, 760px); padding-bottom: 28px; }
   .research { flex-direction: column; align-items: flex-start; }
   section, .close { scroll-margin-top: 72px; }
   section { padding: 56px var(--pad) 16px; }
@@ -794,7 +792,8 @@ footer {
 }
 
 
-/* Background images — crisp vector pitch/court lines on clean light section tones */
+/* Section art: full pitch/court on ::before; mask clears content corridors
+   but keeps substantial side bands (not edge slivers) so the drawing still reads. */
 #about,
 #sportsquant,
 #writing,
@@ -802,58 +801,227 @@ footer {
   max-width: none;
   padding-left: max(var(--pad), calc((100% - var(--max)) / 2));
   padding-right: max(var(--pad), calc((100% - var(--max)) / 2));
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-blend-mode: multiply;
-}
-#about {
-  background-color: #f1e8d8; /* warm ivory */
-  background-image: url("assets/bg-pitch-lines.svg");
-}
-#sportsquant {
-  background-color: #dde6ee; /* cool pale slate */
-  background-image: url("assets/bg-pitch-lines.svg");
-  background-position: center 35%;
-}
-#writing {
-  background-color: #ece0c8; /* warm sand */
-  background-image: url("assets/bg-court-lines.svg");
-}
-.close {
   position: relative;
-  background-color: #e2ddd3; /* light stone */
+  isolation: isolate;
+  background-image: none;
+}
+#about { background-color: var(--bg-about); }
+#sportsquant { background-color: var(--bg-sq); }
+#writing { background-color: var(--bg-writing); }
+.close {
+  background-color: var(--bg-contact);
+}
+#about::before,
+#sportsquant::before,
+#writing::before,
+.close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
+#about > *,
+#sportsquant > *,
+#writing > *,
+.close > * {
+  position: relative;
+  z-index: 1;
+}
+#about::before {
+  background-image: url("assets/bg-pitch-lines.svg");
+  background-size: 2000px auto;
+  background-position: 78% 38%;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.45) 0%,
+    transparent 9%,
+    transparent 58%,
+    rgba(0,0,0,0.7) 70%,
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.45) 0%,
+    transparent 9%,
+    transparent 58%,
+    rgba(0,0,0,0.7) 70%,
+    rgba(0,0,0,1) 100%
+  );
+}
+#sportsquant::before {
+  /* Full-width pitch under the card grid (gaps reveal it). Heading + lead stay clear. */
+  background-image: url("assets/bg-pitch-lines.svg");
+  background-size: 1700px auto;
+  background-position: 50% 8%;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 34%,
+    rgba(0,0,0,0.45) 40%,
+    rgba(0,0,0,1) 48%,
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 34%,
+    rgba(0,0,0,0.45) 40%,
+    rgba(0,0,0,1) 48%,
+    rgba(0,0,0,1) 100%
+  );
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+#writing::before {
   background-image: url("assets/bg-court-lines.svg");
-  background-position: center 65%;
+  background-size: 1900px auto;
+  background-position: 50% 40%;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0.8) 7%,
+    transparent 13%,
+    transparent 87%,
+    rgba(0,0,0,0.8) 93%,
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0.8) 7%,
+    transparent 13%,
+    transparent 87%,
+    rgba(0,0,0,0.8) 93%,
+    rgba(0,0,0,1) 100%
+  );
+}
+.close::before {
+  background-image: url("assets/bg-court-lines.svg");
+  background-size: 2000px auto;
+  background-position: 50% 55%;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0.75) 8%,
+    transparent 15%,
+    transparent 85%,
+    rgba(0,0,0,0.75) 92%,
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0.75) 8%,
+    transparent 15%,
+    transparent 85%,
+    rgba(0,0,0,0.75) 92%,
+    rgba(0,0,0,1) 100%
+  );
 }
 footer {
-  background: #e2ddd3;
+  background: var(--bg-contact);
 }
 
 .hero {
-  background-color: #e6d8c0;
+  background-color: var(--bg-hero);
   background-image: url("assets/net_bg_calm.png");
   background-blend-mode: multiply, multiply;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat, no-repeat;
 }
-.brand-diamond { background: #e2d4bb; box-shadow: 0 0 0 4px #e2d4bb; }
+.brand-diamond { background: #dfd0b4; box-shadow: 0 0 0 4px #dfd0b4; }
 
 @media (max-width: 720px) {
-  #about, #sportsquant {
-    background-position: center 42%;
-    background-size: cover;
+  #about::before {
+    background-size: 1400px auto;
+    background-position: 78% 30%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.55) 0%,
+      transparent 10%,
+      transparent 58%,
+      rgba(0,0,0,0.7) 72%,
+      rgba(0,0,0,0.95) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,0.55) 0%,
+      transparent 10%,
+      transparent 58%,
+      rgba(0,0,0,0.7) 72%,
+      rgba(0,0,0,0.95) 100%
+    );
   }
-  #writing, .close {
-    background-position: 40% center;
-    background-size: cover;
+  #sportsquant::before {
+    background-size: 1100px auto;
+    background-position: 50% 0%;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 22%,
+      rgba(0,0,0,0.5) 28%,
+      rgba(0,0,0,1) 36%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 22%,
+      rgba(0,0,0,0.5) 28%,
+      rgba(0,0,0,1) 36%,
+      rgba(0,0,0,1) 100%
+    );
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+  #writing::before {
+    background-size: 1100px auto;
+    background-position: 50% 34%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,1) 0%,
+      transparent 14%,
+      transparent 86%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,1) 0%,
+      transparent 14%,
+      transparent 86%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+  .close::before {
+    background-size: 1000px auto;
+    background-position: 50% 55%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,1) 0%,
+      transparent 16%,
+      transparent 84%,
+      rgba(0,0,0,1) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgba(0,0,0,1) 0%,
+      transparent 16%,
+      transparent 84%,
+      rgba(0,0,0,1) 100%
+    );
   }
   .hero { background-size: cover; background-position: center; }
   .hero::before {
-    /* Mobile: open strip between the centre circle and the right penalty arc
-       sits under the copy, so the halfway line stays left of the brand */
-    background-size: 1900px auto;
-    background-position: calc(50% - 312px) center;
+    /* Edge sidelines + corners; D arcs only in the band below CTAs */
+    background: url("assets/bg-pitch-hero-m.svg") center top / 100% auto no-repeat;
   }
 }
