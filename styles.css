@@ -4735,3 +4735,2568 @@ footer { background: var(--bg-contact); }
     ) !important;
   }
 }
+
+/* ========== Pass 21: composition stage — not another nudge ==========
+   Keep: hero lock, Marcellus brand+headings, warm paper, SQ ruled index,
+   I’m Alex, portrait, noindex, no Bodoni/Cormorant, no cool blue-gray.
+   Change: real content+art stage so pitch/court reads at scale; section rhythm. */
+
+:root {
+  --serif-brand: "Marcellus", "Palatino Linotype", Palatino, serif;
+  --serif-display: "Marcellus", "Palatino Linotype", Palatino, serif;
+  --serif-lead: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif-body: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+
+  --bg: #f1ebe2;
+  --bg-soft: #e7dfd2;
+  --bg-hero: #e5d0ae;
+  --bg-about: #f4ebe1;
+  --bg-sq: #e9e0d2;
+  --bg-writing: #f5efe5;
+  --bg-contact: #e8e0d1;
+  --ink: #05080c;
+  --ink-2: #10161e;
+  --muted: #2a3340;
+  --muted-2: #3a4554;
+  --faint: #6a6258;
+  --line: #c6b8a4;
+  --line-soft: #d9cebe;
+  --gold: #543910;
+  --gold-soft: #6a4c1c;
+}
+
+.brand,
+.brand-mark h1 { font-family: var(--serif-brand); }
+
+h2,
+.close h2,
+.sec-top h2 {
+  font-family: var(--serif-display);
+  font-weight: 400;
+  font-size: clamp(44px, 5.6vw, 78px);
+  letter-spacing: -0.018em;
+  line-height: 1.0;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(5, 8, 12, 0.10);
+  position: relative;
+}
+
+/* Short gold rule under section titles — intentional editorial mark */
+.sec-top h2::after,
+.close h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin-top: 14px;
+  background: var(--gold);
+  opacity: 0.55;
+}
+
+.post h3,
+.cap h3,
+.links .val,
+.marks span,
+.cap .n {
+  font-family: var(--serif-display);
+  font-weight: 400;
+}
+
+.quote {
+  font-family: var(--serif-lead);
+  font-weight: 400;
+  font-size: clamp(24px, 2.55vw, 32px);
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+.quote em {
+  font-family: var(--serif-lead);
+  font-style: italic;
+  color: var(--gold);
+}
+
+.about .copy p:not(.quote),
+.syslead, .cap p, .research p, .sub, .close p,
+.post .date, .role, .nav a, .research .lab, .links .lab, .idx {
+  font-family: var(--sans);
+}
+
+.tag {
+  font-family: var(--serif-body) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-variation-settings: normal !important;
+}
+
+/* --- Warm paper + soft cinematic joins (not hard band cuts) --- */
+body { background: var(--bg); color: var(--ink-2); }
+.hero { background-color: var(--bg-hero); }
+
+#about {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-hero) 28%, var(--bg-about)) 0%, var(--bg-about) 72px),
+    radial-gradient(ellipse 70% 50% at 88% 20%, rgba(210, 188, 155, 0.16), transparent 55%),
+    var(--bg-about);
+}
+#sportsquant {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-about) 35%, var(--bg-sq)) 0%, var(--bg-sq) 80px),
+    radial-gradient(ellipse 65% 45% at 82% 12%, rgba(255, 248, 238, 0.45), transparent 50%),
+    var(--bg-sq);
+}
+#writing {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-sq) 30%, var(--bg-writing)) 0%, var(--bg-writing) 80px),
+    radial-gradient(ellipse 60% 40% at 90% 8%, rgba(255, 250, 242, 0.4), transparent 50%),
+    var(--bg-writing);
+}
+.close {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-writing) 35%, var(--bg-contact)) 0%, var(--bg-contact) 72px),
+    radial-gradient(ellipse 55% 45% at 50% 30%, rgba(255, 249, 240, 0.35), transparent 55%),
+    var(--bg-contact);
+}
+footer { background: var(--bg-contact); }
+
+#about, #sportsquant, #writing, .close {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+  box-shadow:
+    inset 0 64px 80px -60px color-mix(in srgb, var(--ink) 4%, transparent),
+    inset 0 -48px 72px -56px color-mix(in srgb, var(--ink) 2.5%, transparent);
+  padding-top: clamp(64px, 8vw, 112px);
+  padding-bottom: clamp(72px, 9vw, 120px);
+}
+
+.sec-top {
+  border-bottom-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+  padding-bottom: 28px;
+}
+
+.cap {
+  background: color-mix(in srgb, #fffaf2 70%, var(--bg-sq));
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 3.5%, transparent);
+}
+.cap:hover {
+  background: color-mix(in srgb, #fffdf8 82%, var(--bg-sq));
+}
+
+/* ========== DESKTOP: content stage + art stage ========== */
+@media (min-width: 1100px) {
+  /* About: content left, large pitch stage right */
+  #about .about {
+    max-width: 780px;
+  }
+  #about::before {
+    opacity: 0 !important;
+    background-image: none !important;
+  }
+  #about::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    background: url("assets/bg-pass21/pitch-stage.svg") right 48px top 120px / 400px auto no-repeat !important;
+    opacity: 0.92 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 78%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 78%) !important;
+  }
+
+  /* SQ: syslead stays left; large court in open right of lead; kill edge stubs */
+  #sportsquant::before {
+    background-image: none !important;
+    opacity: 0 !important;
+  }
+  #sportsquant .syslead {
+    max-width: 620px;
+  }
+  #sportsquant::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 56px top 150px / 380px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 12%, #000 18%, #000 48%, transparent 68%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 12%, #000 18%, #000 48%, transparent 68%
+    ) !important;
+  }
+
+  /* Writing: posts measure leaves right stage; large finished court in header+side */
+  #writing::before {
+    background-image: none !important;
+    opacity: 0 !important;
+  }
+  #writing .posts {
+    max-width: 920px;
+  }
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 40px top 110px / 360px auto no-repeat !important;
+    opacity: 0.92 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 36%, transparent 72%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 36%, transparent 72%) !important;
+  }
+
+  /* Contact: large center-circle in mid gap */
+  .close::before {
+    background-image: url("assets/bg-pass21/contact-stage.svg") !important;
+    background-size: 280px auto !important;
+    background-position: 46% 48% !important;
+    opacity: 0.88 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, #000 0%, #000 40%, transparent 72%) !important;
+    mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, #000 0%, #000 40%, transparent 72%) !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 64px top 100px / 440px auto no-repeat !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 72px top 140px / 420px auto no-repeat !important;
+  }
+  #writing::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 56px top 100px / 400px auto no-repeat !important;
+  }
+  .close::before {
+    background-size: 320px auto !important;
+  }
+}
+
+/* Mid desktop 961–1099: still staged, slightly smaller */
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about::before { opacity: 0 !important; background-image: none !important; }
+  #about .about { max-width: 640px; }
+  #about::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    background: url("assets/bg-pass21/pitch-stage.svg") right 16px top 130px / 280px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 40%, transparent 75%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 40%, transparent 75%) !important;
+  }
+  #sportsquant::before { opacity: 0 !important; background-image: none !important; }
+  #sportsquant .syslead { max-width: 520px; }
+  #sportsquant::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 12px top 160px / 260px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 14%, #000 20%, #000 46%, transparent 64%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 14%, #000 20%, #000 46%, transparent 64%) !important;
+  }
+  #writing::before { opacity: 0 !important; background-image: none !important; }
+  #writing .posts { max-width: 720px; }
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 8px top 120px / 250px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 70%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 70%) !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass21/contact-stage.svg") !important;
+    background-size: 220px auto !important;
+    background-position: 48% 50% !important;
+    opacity: 0.85 !important;
+    mix-blend-mode: multiply;
+  }
+}
+
+/* ========== TABLET 768: readable marks, not scraps ========== */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about, #sportsquant, #writing, .close {
+    padding-bottom: 100px;
+  }
+  #about::before { opacity: 0 !important; background-image: none !important; }
+  #about::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: url("assets/bg-pass21/pitch-band.svg") right -20px bottom 24px / 340px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 55%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 55%) !important;
+  }
+  #sportsquant::before { opacity: 0 !important; background-image: none !important; }
+  #sportsquant::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    /* large court in bottom pad — readable, not scrap */
+    background: url("assets/bg-pass21/court-band.svg") right -30px bottom 20px / 380px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 48%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 48%) !important;
+  }
+  #writing::before { opacity: 0 !important; background-image: none !important; }
+  #writing::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -24px bottom 18px / 360px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 50%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 50%) !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass21/contact-stage.svg") !important;
+    background-size: 200px auto !important;
+    background-position: right 8px bottom 16% !important;
+    opacity: 0.85 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 45%, transparent 75%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 45%, transparent 75%) !important;
+  }
+}
+
+/* ========== MOBILE: large pad compositions, not edge leftovers ========== */
+@media (max-width: 720px) {
+  /* HERO: do not touch */
+
+  #about, #sportsquant, #writing, .close {
+    padding-bottom: 140px;
+  }
+
+  #about::before { opacity: 0 !important; background-image: none !important; }
+  #about::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    /* readable pitch in bottom pad + smaller header-right */
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -40px bottom 16px / 300px auto no-repeat,
+      url("assets/bg-pass17/m-about-pitch.svg") right -8px top 12px / 150px auto no-repeat !important;
+    opacity: 0.92 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 16%, transparent 32%, transparent 78%, #000 88%, #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 16%, transparent 32%, transparent 78%, #000 88%, #000 100%
+    ) !important;
+  }
+
+  #sportsquant::before { opacity: 0 !important; background-image: none !important; }
+  #sportsquant::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -48px bottom 12px / 320px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 14%, transparent 30%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 14%, transparent 30%) !important;
+  }
+
+  #writing::before {
+    background-image: url("assets/bg-pass21/court-band.svg") !important;
+    background-size: 220px auto !important;
+    background-position: right -60px top 128px !important;
+    background-repeat: no-repeat !important;
+    opacity: 0.95 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 12%, #000 15%, #000 22%, transparent 28%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 12%, #000 15%, #000 22%, transparent 28%
+    ) !important;
+  }
+  #writing::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -40px bottom 12px / 300px auto no-repeat !important;
+    opacity: 0.9 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 14%, transparent 28%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 14%, transparent 28%) !important;
+  }
+
+  .close::before {
+    background-image: url("assets/bg-pass21/contact-stage.svg") !important;
+    background-size: 180px auto !important;
+    background-position: right -28px bottom 10% !important;
+    opacity: 0.88 !important;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 55%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 55%) !important;
+  }
+
+  #sportsquant .sec-top h2 {
+    font-size: clamp(30px, 8.4vw, 36px);
+    letter-spacing: -0.014em;
+  }
+}
+
+#about > *,
+#sportsquant > *,
+#writing > *,
+.close > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pass 21b: crossing clears — keep stage scale, clear text corridors */
+@media (min-width: 1100px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 24px top 160px / 360px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 58%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 58%) !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 40px top 200px / 340px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 18%, #000 26%, #000 52%, transparent 68%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 18%, #000 26%, #000 52%, transparent 68%
+    ) !important;
+  }
+  /* Writing: header-right only — above first row, clear of Read on X column */
+  #writing::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 20px top 88px / 300px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%, #000 22%, transparent 36%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%, #000 22%, transparent 36%
+    ) !important;
+  }
+  .close::before {
+    background-size: 200px auto !important;
+    background-position: calc(50% + 40px) 52% !important;
+    -webkit-mask-image: radial-gradient(ellipse 42% 48% at 50% 50%, #000 0%, #000 35%, transparent 65%) !important;
+    mask-image: radial-gradient(ellipse 42% 48% at 50% 50%, #000 0%, #000 35%, transparent 65%) !important;
+  }
+}
+@media (min-width: 1280px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 40px top 140px / 400px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 60%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 60%) !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 56px top 190px / 380px auto no-repeat !important;
+  }
+  #writing::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 36px top 80px / 340px auto no-repeat !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 4px top 160px / 240px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 32%, transparent 62%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 32%, transparent 62%) !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 4px top 210px / 230px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 20%, #000 28%, #000 48%, transparent 62%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 20%, #000 28%, #000 48%, transparent 62%) !important;
+  }
+  #writing::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 4px top 100px / 210px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 34%) !important;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 34%) !important;
+  }
+  .close::before {
+    background-size: 160px auto !important;
+    background-position: calc(50% + 60px) 55% !important;
+  }
+}
+@media (max-width: 720px) {
+  #writing::before {
+    background-size: 180px auto !important;
+    background-position: right -80px top 140px !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 14%, #000 17%, #000 24%, transparent 30%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 14%, #000 17%, #000 24%, transparent 30%
+    ) !important;
+  }
+}
+
+/* Pass 21c: SQ art only in lead pocket; about further right; m-writing title clear */
+@media (min-width: 1100px) {
+  #sportsquant::after {
+    /* stay in open right of syslead — stop before caps grid */
+    background: url("assets/bg-pass21/court-stage.svg") right 48px top 168px / 300px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 14%, #000 18%, #000 32%, transparent 42%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 14%, #000 18%, #000 32%, transparent 42%
+    ) !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 16px top 150px / 340px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 22%, transparent 48%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 22%, transparent 48%) !important;
+  }
+}
+@media (min-width: 1280px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 64px top 158px / 320px auto no-repeat !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 28px top 140px / 360px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 50%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 50%) !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 8px top 175px / 210px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, #000 20%, #000 30%, transparent 40%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, #000 20%, #000 30%, transparent 40%) !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 0 top 170px / 210px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 26%, transparent 52%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 26%, transparent 52%) !important;
+  }
+}
+@media (max-width: 720px) {
+  #writing::before {
+    background-size: 150px auto !important;
+    background-position: right -90px top 148px !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 15%, #000 18%, #000 25%, transparent 31%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 15%, #000 18%, #000 25%, transparent 31%
+    ) !important;
+  }
+}
+
+/* Pass 21d: SQ clear of idx — art fully under sec-top */
+@media (min-width: 1100px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 48px top 210px / 300px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 18%, #000 24%, #000 36%, transparent 46%
+    ) !important;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%, transparent 18%, #000 24%, #000 36%, transparent 46%
+    ) !important;
+  }
+}
+@media (min-width: 1280px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 64px top 200px / 320px auto no-repeat !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 8px top 220px / 210px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 20%, #000 26%, #000 34%, transparent 44%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 20%, #000 26%, #000 34%, transparent 44%) !important;
+  }
+}
+
+/* Pass 21e: stronger tablet/mobile bottom stages — full readable bands */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about, #sportsquant, #writing, .close {
+    padding-bottom: 130px;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-band.svg") right -10px bottom 28px / 400px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 36%, transparent 62%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 36%, transparent 62%) !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-band.svg") right -16px bottom 24px / 420px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 32%, transparent 58%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 32%, transparent 58%) !important;
+  }
+  #writing::after {
+    background: url("assets/bg-pass21/court-band.svg") right -12px bottom 22px / 400px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 34%, transparent 60%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 34%, transparent 60%) !important;
+  }
+}
+@media (max-width: 720px) {
+  #about, #sportsquant, #writing, .close {
+    padding-bottom: 160px;
+  }
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -24px bottom 20px / 340px auto no-repeat,
+      url("assets/bg-pass17/m-about-pitch.svg") right -8px top 12px / 150px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 22%, transparent 38%, transparent 78%, #000 88%, #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 22%, transparent 38%, transparent 78%, #000 88%, #000 100%
+    ) !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-band.svg") right -28px bottom 16px / 360px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%) !important;
+  }
+  #writing::after {
+    background: url("assets/bg-pass21/court-band.svg") right -24px bottom 16px / 340px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%) !important;
+  }
+}
+/* Pass 21f: fix regressions vs bdda163; keep About stage + mobile bottom courts
+   - Desktop writing posts full width again (one-line titles)
+   - Writing art = large header pocket (pass19 header SVG), not measure squeeze
+   - Contact restore pass17 court at live scale/opacity
+   - Mobile writing header pocket: readable court, not scrap
+*/
+@media (min-width: 1100px) {
+  #writing .posts {
+    max-width: none !important;
+    width: 100%;
+  }
+  #writing::before {
+    opacity: 0 !important;
+    background-image: none !important;
+  }
+  #writing::after {
+    opacity: 0.95 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    background:
+      url("assets/bg-pass19/d-writing-header.svg") calc(100% - 150px) 68px / 360px auto no-repeat !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 300px auto !important;
+    background-position: calc(50% + 70px) 44% !important;
+    opacity: 0.85 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  #writing .posts {
+    max-width: none !important;
+    width: 100%;
+  }
+  #writing::before {
+    opacity: 0 !important;
+    background-image: none !important;
+  }
+  #writing::after {
+    opacity: 0.92 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    background:
+      url("assets/bg-pass19/d-writing-header.svg") calc(100% - 48px) 72px / 280px auto no-repeat !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 260px auto !important;
+    background-position: calc(50% + 40px) 46% !important;
+    opacity: 0.85 !important;
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing .posts { max-width: none !important; }
+  #writing::before { opacity: 0 !important; background-image: none !important; }
+  #writing::after {
+    opacity: 0.9 !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 55%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 55%) !important;
+    background:
+      url("assets/bg-pass21/court-band.svg") right -12px bottom 24px / 400px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right -8px top 56px / 240px auto no-repeat !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 220px auto !important;
+    background-position: calc(50% + 20px) 48% !important;
+    opacity: 0.82 !important;
+  }
+}
+@media (max-width: 720px) {
+  #writing .posts { max-width: none !important; }
+  #writing::before {
+    content: "" !important;
+    opacity: 0.88 !important;
+    pointer-events: none !important;
+    background-image: url("assets/bg-pass19/m-writing-court.svg") !important;
+    background-repeat: no-repeat !important;
+    background-position: right -6px top 8px !important;
+    background-size: 200px auto !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 32%) !important;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 32%) !important;
+  }
+  #writing::after {
+    opacity: 0.9 !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+    background: url("assets/bg-pass21/court-band.svg") right -24px bottom 16px / 340px auto no-repeat !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/m-contact-court.svg") !important;
+    background-size: 180px auto !important;
+    background-position: center 58% !important;
+    opacity: 0.8 !important;
+  }
+}
+/* Pass 21g: clear m-writing / contact crossings; keep readable header court */
+@media (min-width: 721px) and (max-width: 960px) {
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 200px auto !important;
+    background-position: calc(100% + 40px) 88% !important;
+    opacity: 0.82 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+@media (max-width: 720px) {
+  /* Header pocket: larger than live scrap, parked right of title band */
+  #writing::before {
+    content: "" !important;
+    opacity: 0.9 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    background-image: url("assets/bg-pass19/m-writing-court.svg") !important;
+    background-repeat: no-repeat !important;
+    background-position: right -36px top 96px !important;
+    background-size: 168px auto !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 72%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 72%) !important;
+  }
+  #writing::after {
+    opacity: 0.9 !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 42%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 42%) !important;
+    background: url("assets/bg-pass21/court-band.svg") right -28px bottom 14px / 340px auto no-repeat !important;
+  }
+  .close {
+    padding-bottom: 140px !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/m-contact-court.svg") !important;
+    background-size: 160px auto !important;
+    background-position: calc(100% + 28px) 96% !important;
+    background-repeat: no-repeat !important;
+    opacity: 0.88 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+/* Pass 21h: m-writing header court further into right pocket */
+@media (max-width: 720px) {
+  #writing::before {
+    content: "" !important;
+    opacity: 0.9 !important;
+    pointer-events: none !important;
+    background-image: url("assets/bg-pass19/m-writing-court.svg") !important;
+    background-repeat: no-repeat !important;
+    background-position: right -52px top 110px !important;
+    background-size: 150px auto !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 58%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 58%) !important;
+  }
+}
+/* Pass 21i: m-writing dual-stage on ::after only; header court in far-right strip */
+@media (max-width: 720px) {
+  #writing::before {
+    opacity: 0 !important;
+    background-image: none !important;
+  }
+  #writing {
+    padding-top: 8px;
+  }
+  #writing::after {
+    opacity: 0.92 !important;
+    /* top-right readable court + bottom stage; left/top text cleared by mask */
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 18%, transparent 34%,
+      transparent 72%,
+      rgba(0,0,0,0.95) 86%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 18%, transparent 34%,
+      transparent 72%,
+      rgba(0,0,0,0.95) 86%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+    background:
+      url("assets/bg-pass21/court-band.svg") right -28px bottom 14px / 340px auto no-repeat,
+      url("assets/bg-pass19/m-writing-court.svg") right -48px top 6px / 170px auto no-repeat !important;
+  }
+}
+/* Pass 21j: real m-writing header pocket via sec-top inset + clear court */
+@media (max-width: 720px) {
+  #writing .sec-top {
+    padding-right: 112px !important;
+    position: relative;
+    z-index: 1;
+  }
+  #writing::before {
+    content: "" !important;
+    opacity: 0.92 !important;
+    pointer-events: none !important;
+    background-image: url("assets/bg-pass19/m-writing-court.svg") !important;
+    background-repeat: no-repeat !important;
+    background-position: right -8px top 12px !important;
+    background-size: 130px auto !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #writing::after {
+    opacity: 0.9 !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+    background: url("assets/bg-pass21/court-band.svg") right -28px bottom 14px / 340px auto no-repeat !important;
+  }
+}
+/* Pass 21k: m-writing header pocket large enough to read as court */
+@media (max-width: 720px) {
+  #writing .sec-top {
+    padding-right: 148px !important;
+    min-height: 72px;
+  }
+  #writing::before {
+    content: "" !important;
+    opacity: 0.94 !important;
+    pointer-events: none !important;
+    background-image: url("assets/bg-pass19/m-writing-court.svg") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 4px top 4px !important;
+    background-size: 148px auto !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+/* ========== Pass 22: Newsreader display + cinematic light composition ==========
+   Brand stays Marcellus. Section/post/cap titles -> Newsreader 500.
+   Drop gold h2 underlines as a feature. Keep About right stage + mobile bottom bands.
+   Larger readable pitch/court in open areas; warm tonal steps; one light composition.
+*/
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/Newsreader.woff2") format("woff2"),
+       url("assets/fonts/Newsreader.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --serif-brand: "Marcellus", "Palatino Linotype", Palatino, serif;
+  --serif-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --serif-body: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif-lead: "Newsreader", "Iowan Old Style", Georgia, serif;
+
+  /* Warm tonal ladder — one composition, not identical pale bands */
+  --bg-hero: #e2cba6;
+  --bg-about: #f3ebdf;
+  --bg-sq: #ebe2d3;
+  --bg-writing: #f6f0e6;
+  --bg-contact: #e5dccb;
+  --ink: #14100c;
+  --ink-soft: #3d342a;
+}
+
+/* Kill Pass 21 gold underline feature */
+.sec-top h2::after,
+.close h2::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Brand lockup unchanged family/size */
+.brand,
+.brand-mark h1 {
+  font-family: var(--serif-brand) !important;
+}
+
+/* Section display: Newsreader — designed weight + track */
+#about h2,
+#sportsquant h2,
+#writing h2,
+.close h2 {
+  font-family: var(--serif-display) !important;
+  font-weight: 500 !important;
+  font-variation-settings: "opsz" 72 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ink) !important;
+  line-height: 1.02 !important;
+}
+
+#writing h3,
+#writing .post-title,
+#writing .title,
+.cap h3,
+.caps h3,
+.research .league,
+.close .handle,
+.close .val {
+  font-family: var(--serif-display) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ink) !important;
+}
+
+#about .quote,
+#about .lead {
+  font-family: var(--serif-lead) !important;
+  font-weight: 450 !important;
+}
+
+/* Section atmospheres */
+.hero { background-color: var(--bg-hero) !important; }
+
+#about {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-hero) 42%, var(--bg-about)) 0%, var(--bg-about) 110px),
+    radial-gradient(120% 80% at 88% 18%, rgba(196, 168, 120, 0.18), transparent 55%),
+    var(--bg-about) !important;
+}
+
+#sportsquant {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-about) 40%, var(--bg-sq)) 0%, var(--bg-sq) 96px),
+    radial-gradient(90% 70% at 92% 8%, rgba(170, 145, 105, 0.14), transparent 50%),
+    var(--bg-sq) !important;
+}
+
+#writing {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-sq) 38%, var(--bg-writing)) 0%, var(--bg-writing) 88px),
+    radial-gradient(80% 60% at 95% 0%, rgba(190, 165, 125, 0.12), transparent 48%),
+    var(--bg-writing) !important;
+}
+
+.close {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-writing) 40%, var(--bg-contact)) 0%, var(--bg-contact) 80px),
+    radial-gradient(70% 80% at 50% 55%, rgba(180, 155, 110, 0.16), transparent 60%),
+    var(--bg-contact) !important;
+}
+
+footer { background: var(--bg-contact) !important; }
+
+/* ---- Desktop composition stages (keep writing titles one line) ---- */
+@media (min-width: 1100px) {
+  #about, #sportsquant, #writing, .close {
+    position: relative;
+    isolation: isolate;
+  }
+  #about::after,
+  #sportsquant::after,
+  #writing::after,
+  .close::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #about > *,
+  #sportsquant > *,
+  #writing > *,
+  .close > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* About: open right column + large pitch */
+  #about .about {
+    max-width: 780px !important;
+  }
+  #about::after {
+    opacity: 0.9 !important;
+    background:
+      url("assets/bg-pass21/pitch-stage.svg") right 20px top 96px / 460px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 72%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 72%) !important;
+  }
+
+  /* SQ: large court in lead pocket only */
+  #sportsquant .syslead {
+    max-width: 640px !important;
+  }
+  #sportsquant::after {
+    opacity: 0.88 !important;
+    background:
+      url("assets/bg-pass21/court-stage.svg") right 36px top 150px / 380px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 78%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 55%, transparent 78%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 78%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 55%, transparent 78%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+
+  /* Writing: full-width posts (one-line titles) + large header court */
+  #writing .posts {
+    max-width: none !important;
+    width: 100%;
+  }
+  #writing::before {
+    opacity: 0 !important;
+    background-image: none !important;
+  }
+  #writing::after {
+    opacity: 0.94 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    background:
+      url("assets/bg-pass19/d-writing-header.svg") calc(100% - 120px) 48px / 420px auto no-repeat !important;
+  }
+
+  /* Contact: restore strong center court */
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 320px auto !important;
+    background-position: calc(50% + 64px) 42% !important;
+    background-repeat: no-repeat !important;
+    opacity: 0.88 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about .about { max-width: 680px !important; }
+  #about::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.88 !important;
+    background: url("assets/bg-pass21/pitch-stage.svg") right 8px top 110px / 360px auto no-repeat !important;
+  }
+  #sportsquant .syslead { max-width: 560px !important; }
+  #sportsquant::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.86 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 16px top 160px / 300px auto no-repeat !important;
+  }
+  #writing .posts { max-width: none !important; }
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass19/d-writing-header.svg") calc(100% - 40px) 56px / 300px auto no-repeat !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 280px auto !important;
+    background-position: calc(50% + 36px) 44% !important;
+    opacity: 0.86 !important;
+  }
+}
+
+/* ---- Tablet: large bottom stages + header marks ---- */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about, #sportsquant, #writing, .close {
+    position: relative;
+    padding-bottom: 140px !important;
+  }
+  #about::after,
+  #sportsquant::after,
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #about > *, #sportsquant > *, #writing > *, .close > * { position: relative; z-index: 1; }
+
+  #about::after {
+    opacity: 0.9 !important;
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -8px bottom 20px / 440px auto no-repeat,
+      url("assets/bg-pass21/pitch-stage.svg") right -20px top 40px / 260px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 48%, transparent 70%, #000 88%, #000 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 48%, transparent 70%, #000 88%, #000 100%) !important;
+  }
+  #sportsquant::after {
+    opacity: 0.9 !important;
+    background:
+      url("assets/bg-pass21/court-band.svg") right -12px bottom 18px / 460px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 52%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 52%) !important;
+  }
+  #writing .posts { max-width: none !important; }
+  #writing::after {
+    opacity: 0.92 !important;
+    background:
+      url("assets/bg-pass21/court-band.svg") right -10px bottom 18px / 420px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right -4px top 40px / 260px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 44%, transparent 68%, #000 86%, #000 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 44%, transparent 68%, #000 86%, #000 100%) !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 240px auto !important;
+    background-position: calc(100% + 20px) 85% !important;
+    opacity: 0.84 !important;
+  }
+}
+
+/* ---- Mobile: readable bottom stages + header pockets ---- */
+@media (max-width: 720px) {
+  #about, #sportsquant, #writing, .close {
+    position: relative;
+    padding-bottom: 168px !important;
+  }
+  #about::after,
+  #sportsquant::after,
+  #writing::after,
+  #writing::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #about > *, #sportsquant > *, #writing > *, .close > * { position: relative; z-index: 1; }
+
+  #about::after {
+    opacity: 0.92 !important;
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -20px bottom 12px / 360px auto no-repeat,
+      url("assets/bg-pass17/m-about-pitch.svg") right -4px top 8px / 170px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%, transparent 74%, #000 90%, #000 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%, transparent 74%, #000 90%, #000 100%) !important;
+  }
+  #sportsquant::after {
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -24px bottom 10px / 380px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 38%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 38%) !important;
+  }
+
+  #writing .sec-top {
+    padding-right: 132px !important;
+    min-height: 68px;
+  }
+  #writing::before {
+    opacity: 0.93 !important;
+    background: url("assets/bg-pass19/m-writing-court.svg") right 2px top 2px / 140px auto no-repeat !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #writing::after {
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -22px bottom 10px / 360px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+  }
+  #writing .posts { max-width: none !important; }
+
+  .close::before {
+    background-image: url("assets/bg-pass17/m-contact-court.svg") !important;
+    background-size: 170px auto !important;
+    background-position: calc(100% + 24px) 96% !important;
+    background-repeat: no-repeat !important;
+    opacity: 0.88 !important;
+  }
+
+  /* Mobile display size — Newsreader can run a touch larger than Marcellus safely */
+  #about h2,
+  #sportsquant h2,
+  #writing h2,
+  .close h2 {
+    font-size: clamp(34px, 9.2vw, 44px) !important;
+    letter-spacing: -0.028em !important;
+  }
+  #writing h3 {
+    font-size: clamp(20px, 5.2vw, 24px) !important;
+  }
+}
+/* Pass 22b: clear crossings — keep Newsreader + large stages */
+@media (min-width: 1100px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 48px top 210px / 340px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 40%, transparent 70%),
+      linear-gradient(to bottom, transparent 0%, transparent 8%, #000 18%, #000 48%, transparent 68%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 40%, transparent 70%),
+      linear-gradient(to bottom, transparent 0%, transparent 8%, #000 18%, #000 48%, transparent 68%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 8px top 130px / 440px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 34%, transparent 68%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 34%, transparent 68%) !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right -8px top 150px / 320px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 62%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 62%) !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 24px top 200px / 260px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 45%, transparent 65%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 45%, transparent 65%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+  .close::before {
+    background-position: calc(50% + 80px) 48% !important;
+    background-size: 240px auto !important;
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -8px bottom 20px / 440px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 32%, transparent 55%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 32%, transparent 55%) !important;
+  }
+  #writing::after {
+    background:
+      url("assets/bg-pass21/court-band.svg") right -10px bottom 18px / 420px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 52%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 52%) !important;
+  }
+}
+/* Pass 22c: w1280 corridor clears */
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about .about { max-width: 620px !important; }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right -24px top 170px / 280px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    opacity: 0.85 !important;
+  }
+  #sportsquant .syslead { max-width: 480px !important; }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 8px top 230px / 220px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 45%, transparent 75%),
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 42%, transparent 60%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 45%, transparent 75%),
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 42%, transparent 60%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+    opacity: 0.82 !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 200px auto !important;
+    background-position: calc(50% + 110px) 52% !important;
+    opacity: 0.8 !important;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1299px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right -4px top 150px / 400px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 62%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 62%) !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 56px top 220px / 300px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 68%),
+      linear-gradient(to bottom, transparent 0%, #000 20%, #000 46%, transparent 64%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 68%),
+      linear-gradient(to bottom, transparent 0%, #000 20%, #000 46%, transparent 64%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+  .close::before {
+    background-position: calc(50% + 90px) 46% !important;
+    background-size: 280px auto !important;
+  }
+}
+/* Pass 22d: clear last w1280 SQ intro crossing */
+@media (min-width: 961px) and (max-width: 1299px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 12px top 260px / 240px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 28%, #000 48%, transparent 66%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 28%, #000 48%, transparent 66%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+    opacity: 0.8 !important;
+  }
+}
+/* Pass 22e: restore live hero bg; stronger lower-page tonal composition */
+:root {
+  --bg-hero: #e5d0ae; /* match live bdda163 */
+  --bg-about: #f4ece1;
+  --bg-sq: #e7dece;
+  --bg-writing: #f7f1e7;
+  --bg-contact: #dfd5c2;
+}
+
+/* Do not restyle hero beyond matching live warm paper */
+.hero {
+  background-color: var(--bg-hero) !important;
+}
+
+#about {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-hero) 55%, var(--bg-about)) 0%, var(--bg-about) 140px),
+    radial-gradient(110% 90% at 100% 0%, rgba(190, 160, 110, 0.22), transparent 58%),
+    var(--bg-about) !important;
+}
+
+#sportsquant {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-about) 45%, var(--bg-sq)) 0%, var(--bg-sq) 120px),
+    radial-gradient(100% 80% at 100% 10%, rgba(150, 125, 85, 0.18), transparent 55%),
+    var(--bg-sq) !important;
+}
+
+#writing {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-sq) 42%, var(--bg-writing)) 0%, var(--bg-writing) 110px),
+    radial-gradient(90% 70% at 100% 0%, rgba(175, 148, 100, 0.14), transparent 50%),
+    var(--bg-writing) !important;
+}
+
+.close {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-writing) 40%, var(--bg-contact)) 0%, var(--bg-contact) 100px),
+    radial-gradient(80% 90% at 55% 60%, rgba(165, 140, 95, 0.2), transparent 62%),
+    var(--bg-contact) !important;
+}
+
+footer { background: var(--bg-contact) !important; }
+
+/* Enlarge tablet/mobile bottom stages further for readable pitch/court */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about, #sportsquant, #writing { padding-bottom: 160px !important; }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-band.svg") right -4px bottom 16px / 500px auto no-repeat !important;
+    opacity: 0.92 !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-band.svg") right -8px bottom 14px / 520px auto no-repeat !important;
+    opacity: 0.92 !important;
+  }
+  #writing::after {
+    background: url("assets/bg-pass21/court-band.svg") right -6px bottom 14px / 480px auto no-repeat !important;
+    opacity: 0.92 !important;
+  }
+}
+@media (max-width: 720px) {
+  #about, #sportsquant, #writing { padding-bottom: 180px !important; }
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -16px bottom 8px / 400px auto no-repeat,
+      url("assets/bg-pass17/m-about-pitch.svg") right -2px top 6px / 180px auto no-repeat !important;
+    opacity: 0.93 !important;
+  }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-band.svg") right -18px bottom 6px / 420px auto no-repeat !important;
+    opacity: 0.93 !important;
+  }
+  #writing::after {
+    background: url("assets/bg-pass21/court-band.svg") right -16px bottom 6px / 400px auto no-repeat !important;
+    opacity: 0.93 !important;
+  }
+}
+/* Pass 22f: clear w768 about body crossing */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-band.svg") right -4px bottom 16px / 500px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 48%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 48%) !important;
+    opacity: 0.9 !important;
+  }
+}
+/* Pass 22g: restore 2-line About lead (Instrument Serif, full column);
+   Newsreader only on section/post titles; stronger composition; 768 writing stage */
+:root {
+  --serif-lead: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  /* Stronger warm ladder — visible steps, still light */
+  --bg-hero: #e5d0ae;
+  --bg-about: #f6efe4;
+  --bg-sq: #e0d5c2;
+  --bg-writing: #f8f3ea;
+  --bg-contact: #d9ceb8;
+}
+
+/* About lead: match live face/size — NOT Newsreader */
+#about .quote,
+#about .lead {
+  font-family: "Instrument Serif", "Iowan Old Style", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 30px !important;
+  letter-spacing: -0.01em !important;
+  font-variation-settings: normal !important;
+}
+
+/* Do not narrow About content column — art lives in far-right pocket only */
+@media (min-width: 1100px) {
+  #about .about {
+    max-width: none !important;
+    width: 100% !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") calc(100% + 20px) top 110px / 420px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 22%, transparent 48%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 22%, transparent 48%) !important;
+    opacity: 0.9 !important;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about .about { max-width: none !important; width: 100% !important; }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") calc(100% + 40px) top 140px / 300px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 20%, transparent 45%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 20%, transparent 45%) !important;
+    opacity: 0.85 !important;
+  }
+}
+
+/* Stronger section atmospheres */
+#about {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-hero) 65%, var(--bg-about)) 0%, var(--bg-about) 160px),
+    radial-gradient(100% 85% at 100% 0%, rgba(185, 150, 95, 0.28), transparent 55%),
+    var(--bg-about) !important;
+}
+#sportsquant {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-about) 35%, var(--bg-sq)) 0%, var(--bg-sq) 130px),
+    radial-gradient(95% 75% at 100% 5%, rgba(140, 115, 70, 0.22), transparent 52%),
+    var(--bg-sq) !important;
+}
+#writing {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-sq) 30%, var(--bg-writing)) 0%, var(--bg-writing) 120px),
+    radial-gradient(85% 70% at 100% 0%, rgba(170, 140, 90, 0.2), transparent 50%),
+    var(--bg-writing) !important;
+}
+.close {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-writing) 28%, var(--bg-contact)) 0%, var(--bg-contact) 110px),
+    radial-gradient(75% 85% at 50% 55%, rgba(155, 128, 80, 0.26), transparent 60%),
+    var(--bg-contact) !important;
+}
+footer { background: var(--bg-contact) !important; }
+.hero { background-color: var(--bg-hero) !important; }
+
+/* 768 writing: header court + bottom stage (not empty mid) */
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing {
+    padding-bottom: 150px !important;
+    padding-top: 64px !important;
+  }
+  #writing .sec-top {
+    padding-right: 200px !important;
+    min-height: 88px;
+  }
+  #writing::after {
+    opacity: 0.92 !important;
+    background:
+      url("assets/bg-pass21/court-band.svg") right -8px bottom 20px / 460px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right 8px top 36px / 280px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 24%, transparent 42%,
+      transparent 58%,
+      #000 78%, #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 24%, transparent 42%,
+      transparent 58%,
+      #000 78%, #000 100%
+    ) !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-band.svg") right -4px bottom 16px / 480px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 46%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 46%) !important;
+  }
+}
+/* Pass 22h: about art further into right margin; clear w768 writing label */
+@media (min-width: 1100px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") calc(100% + 60px) top 130px / 380px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 18%, transparent 40%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 18%, transparent 40%) !important;
+    opacity: 0.88 !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") calc(100% + 80px) top 160px / 260px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 16%, transparent 38%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 16%, transparent 38%) !important;
+    opacity: 0.82 !important;
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing::after {
+    background:
+      url("assets/bg-pass21/court-band.svg") right -8px bottom 20px / 460px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right -20px top 72px / 240px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 24%, transparent 42%,
+      transparent 62%,
+      #000 82%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 35%, transparent 65%) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 24%, transparent 42%,
+      transparent 62%,
+      #000 82%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 35%, transparent 65%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+}
+/* Pass 22i: About art = live-style header pocket + bottom band (no body corridor) */
+@media (min-width: 1100px) {
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") calc(100% + 40px) bottom 24px / 480px auto no-repeat,
+      url("assets/bg-pass17/d-about-pitch.svg") calc(100% - 36px) 16px / 340px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 18%, transparent 36%,
+      transparent 55%,
+      #000 78%, #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 18%, transparent 36%,
+      transparent 55%,
+      #000 78%, #000 100%
+    ) !important;
+    opacity: 0.92 !important;
+  }
+  #about { padding-bottom: 100px !important; }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") calc(100% + 30px) bottom 20px / 400px auto no-repeat,
+      url("assets/bg-pass17/d-about-pitch.svg") calc(100% - 12px) 20px / 280px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 16%, transparent 34%,
+      transparent 58%,
+      #000 80%, #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 16%, transparent 34%,
+      transparent 58%,
+      #000 80%, #000 100%
+    ) !important;
+    opacity: 0.9 !important;
+  }
+  #about { padding-bottom: 90px !important; }
+}
+/* Pass 22j: clear w1280 about residual crossings */
+@media (min-width: 961px) and (max-width: 1299px) {
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") calc(100% + 50px) bottom 18px / 380px auto no-repeat,
+      url("assets/bg-pass17/d-about-pitch.svg") calc(100% + 10px) 12px / 260px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 14%, transparent 30%,
+      transparent 62%,
+      #000 84%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 14%, transparent 30%,
+      transparent 62%,
+      #000 84%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+    opacity: 0.88 !important;
+  }
+}
+/* Pass 22k: kill last w1280 about body hit — bottom band only, lower */
+@media (min-width: 961px) and (max-width: 1299px) {
+  #about {
+    padding-bottom: 110px !important;
+  }
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") calc(100% + 60px) bottom 8px / 360px auto no-repeat,
+      url("assets/bg-pass17/d-about-pitch.svg") calc(100% + 20px) 8px / 240px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 10%, transparent 22%,
+      transparent 70%,
+      #000 88%, #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 10%, transparent 22%,
+      transparent 70%,
+      #000 88%, #000 100%
+    ) !important;
+    opacity: 0.85 !important;
+  }
+}
+/* Pass 22l: one continuous warm paper field — stop alternating cream/tan stripes */
+:root {
+  --bg-hero: #e5d0ae;
+  /* Continuous ladder within one family (no near-white cream jumps) */
+  --paper: #ebe1d0;
+  --bg-about: #ebe1d0;
+  --bg-sq: #e5d9c4;
+  --bg-writing: #eee4d3;
+  --bg-contact: #dfd2ba;
+}
+
+.hero { background-color: var(--bg-hero) !important; }
+
+#about {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-hero) 70%, var(--paper)) 0%, var(--paper) 180px),
+    radial-gradient(120% 90% at 100% 0%, rgba(175, 140, 85, 0.2), transparent 58%),
+    var(--paper) !important;
+}
+
+#sportsquant {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) 55%, var(--bg-sq)) 0%, var(--bg-sq) 140px),
+    radial-gradient(100% 80% at 100% 8%, rgba(130, 105, 65, 0.16), transparent 55%),
+    var(--bg-sq) !important;
+}
+
+#writing {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-sq) 50%, var(--bg-writing)) 0%, var(--bg-writing) 130px),
+    radial-gradient(95% 75% at 100% 0%, rgba(160, 130, 80, 0.14), transparent 52%),
+    var(--bg-writing) !important;
+}
+
+.close {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-writing) 45%, var(--bg-contact)) 0%, var(--bg-contact) 120px),
+    radial-gradient(80% 90% at 50% 50%, rgba(145, 118, 70, 0.22), transparent 62%),
+    var(--bg-contact) !important;
+}
+
+footer { background: var(--bg-contact) !important; }
+
+/* Soft shared vignette so lower page feels one field */
+body {
+  background: var(--paper) !important;
+}
+/* Pass 22m: restore composed About pitch via right pocket (lead stays 2-line);
+   continuous paper field; larger stages at d/768/m — composition, not bands */
+:root {
+  --bg-hero: #e5d0ae;
+  --paper: #e9dfce;
+  --bg-about: #e9dfce;
+  --bg-sq: #dfd3bd;
+  --bg-writing: #ebe1d0;
+  --bg-contact: #d8ccb4;
+  --serif-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+
+body { background: var(--paper) !important; }
+.hero { background-color: var(--bg-hero) !important; }
+
+#about {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-hero) 75%, var(--paper)) 0%, var(--paper) 200px),
+    radial-gradient(110% 90% at 100% 10%, rgba(170, 135, 80, 0.22), transparent 55%),
+    var(--paper) !important;
+}
+#sportsquant {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) 40%, var(--bg-sq)) 0%, var(--bg-sq) 150px),
+    radial-gradient(100% 85% at 100% 0%, rgba(125, 100, 60, 0.2), transparent 52%),
+    var(--bg-sq) !important;
+}
+#writing {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-sq) 45%, var(--bg-writing)) 0%, var(--bg-writing) 140px),
+    radial-gradient(95% 80% at 100% 0%, rgba(150, 120, 75, 0.16), transparent 50%),
+    var(--bg-writing) !important;
+}
+.close {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-writing) 40%, var(--bg-contact)) 0%, var(--bg-contact) 120px),
+    radial-gradient(80% 90% at 50% 50%, rgba(140, 112, 68, 0.24), transparent 60%),
+    var(--bg-contact) !important;
+}
+footer { background: var(--bg-contact) !important; }
+
+/* About lead locked */
+#about .quote,
+#about .lead {
+  font-family: "Instrument Serif", "Iowan Old Style", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 30px !important;
+  letter-spacing: -0.01em !important;
+}
+
+@media (min-width: 1100px) {
+  /* Right pocket for composed pitch — do NOT crush quote below ~660px */
+  #about .about {
+    max-width: none !important;
+    width: 100% !important;
+    padding-right: 360px !important;
+    box-sizing: border-box !important;
+  }
+  #about .copy {
+    max-width: 680px !important;
+  }
+  #about {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: 48px !important;
+  }
+  #about::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    opacity: 0.92 !important;
+    background:
+      url("assets/bg-pass21/pitch-stage.svg") right 28px top 88px / 420px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 32%, transparent 58%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 32%, transparent 58%) !important;
+  }
+  #about > * { position: relative; z-index: 1; }
+
+  /* SQ: larger court in lead pocket */
+  #sportsquant { position: relative; isolation: isolate; }
+  #sportsquant .syslead { max-width: 620px !important; }
+  #sportsquant::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    opacity: 0.9 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 40px top 200px / 360px auto no-repeat !important;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 50%, transparent 70%) !important;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 50%, transparent 70%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+  #sportsquant > * { position: relative; z-index: 1; }
+
+  /* Writing: full width titles + large header court */
+  #writing { position: relative; isolation: isolate; }
+  #writing .posts { max-width: none !important; width: 100% !important; }
+  #writing::before { opacity: 0 !important; background-image: none !important; }
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    opacity: 0.94 !important;
+    background: url("assets/bg-pass19/d-writing-header.svg") calc(100% - 100px) 40px / 440px auto no-repeat !important;
+  }
+  #writing > * { position: relative; z-index: 1; }
+
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 320px auto !important;
+    background-position: calc(50% + 60px) 42% !important;
+    opacity: 0.88 !important;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about .about {
+    max-width: none !important;
+    padding-right: 280px !important;
+    box-sizing: border-box !important;
+  }
+  #about .copy { max-width: 600px !important; }
+  #about::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.9 !important;
+    background: url("assets/bg-pass21/pitch-stage.svg") right 8px top 100px / 340px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 58%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 30%, transparent 58%) !important;
+  }
+  #sportsquant .syslead { max-width: 520px !important; }
+  #sportsquant::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.86 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 16px top 220px / 280px auto no-repeat !important;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 38%, transparent 70%),
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 48%, transparent 66%) !important;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 38%, transparent 70%),
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 48%, transparent 66%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+  #writing .posts { max-width: none !important; }
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass19/d-writing-header.svg") calc(100% - 36px) 48px / 300px auto no-repeat !important;
+  }
+}
+
+/* 768: readable stages, writing not empty */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about, #sportsquant, #writing, .close {
+    position: relative;
+    padding-bottom: 150px !important;
+  }
+  #about::after, #sportsquant::after, #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #about > *, #sportsquant > *, #writing > *, .close > * { position: relative; z-index: 1; }
+
+  #about::after {
+    opacity: 0.92 !important;
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -6px bottom 18px / 480px auto no-repeat,
+      url("assets/bg-pass17/d-about-pitch.svg") right -10px top 24px / 240px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 46%, transparent 68%, #000 88%, #000 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 46%, transparent 68%, #000 88%, #000 100%) !important;
+  }
+  #sportsquant::after {
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -10px bottom 16px / 500px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 50%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 50%) !important;
+  }
+  #writing .sec-top { padding-right: 220px !important; min-height: 92px; }
+  #writing::after {
+    opacity: 0.93 !important;
+    background:
+      url("assets/bg-pass21/court-band.svg") right -8px bottom 16px / 460px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right 4px top 28px / 300px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 42%, transparent 58%, #000 80%, #000 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 42%, transparent 58%, #000 80%, #000 100%) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  #about, #sportsquant, #writing, .close {
+    position: relative;
+    padding-bottom: 175px !important;
+  }
+  #about::after, #sportsquant::after, #writing::after, #writing::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #about > *, #sportsquant > *, #writing > *, .close > * { position: relative; z-index: 1; }
+  #about::after {
+    opacity: 0.93 !important;
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -18px bottom 10px / 380px auto no-repeat,
+      url("assets/bg-pass17/m-about-pitch.svg") right -4px top 6px / 175px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%, transparent 74%, #000 90%, #000 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 36%, transparent 74%, #000 90%, #000 100%) !important;
+  }
+  #sportsquant::after {
+    opacity: 0.93 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -22px bottom 8px / 400px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 38%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 38%) !important;
+  }
+  #writing .sec-top { padding-right: 136px !important; min-height: 70px; }
+  #writing::before {
+    opacity: 0.93 !important;
+    background: url("assets/bg-pass19/m-writing-court.svg") right 2px top 2px / 142px auto no-repeat !important;
+  }
+  #writing::after {
+    opacity: 0.93 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -20px bottom 8px / 380px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/m-contact-court.svg") !important;
+    background-size: 170px auto !important;
+    background-position: calc(100% + 24px) 96% !important;
+    opacity: 0.88 !important;
+  }
+}
+/* Pass 22n: clear mid-width crossings; force writing paper (no cream jump) */
+#writing {
+  background-color: #ebe1d0 !important;
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, #dfd3bd 45%, #ebe1d0) 0%, #ebe1d0 140px),
+    radial-gradient(95% 80% at 100% 0%, rgba(150, 120, 75, 0.16), transparent 50%) !important;
+}
+
+@media (min-width: 961px) and (max-width: 1299px) {
+  #sportsquant .syslead { max-width: 480px !important; }
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 20px top 250px / 250px auto no-repeat !important;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 28%, #000 46%, transparent 64%) !important;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 28%, #000 46%, transparent 64%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+    opacity: 0.82 !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 220px auto !important;
+    background-position: calc(50% + 100px) 50% !important;
+    opacity: 0.8 !important;
+  }
+  #about .about { padding-right: 300px !important; }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right 4px top 110px / 320px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 960px) {
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -6px bottom 18px / 480px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 44%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 44%) !important;
+  }
+  #writing::after {
+    background:
+      url("assets/bg-pass21/court-band.svg") right -8px bottom 16px / 460px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right -16px top 64px / 260px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 42%, transparent 60%, #000 82%, #000 100%),
+      linear-gradient(to left, #000 0%, #000 32%, transparent 60%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 24%, transparent 42%, transparent 60%, #000 82%, #000 100%),
+      linear-gradient(to left, #000 0%, #000 32%, transparent 60%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+}
+/* Pass 22o: clear remaining about crossings */
+@media (min-width: 961px) and (max-width: 1299px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right -8px top 130px / 300px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 26%, transparent 52%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 26%, transparent 52%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #about {
+    padding-bottom: 160px !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-band.svg") right -8px bottom 12px / 460px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 40%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 40%) !important;
+    opacity: 0.9 !important;
+  }
+}
+/* Pass 22p: clear w1280 about idx (01) crossing */
+@media (min-width: 961px) and (max-width: 1299px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right -12px top 150px / 280px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 50%),
+      linear-gradient(to bottom, transparent 0%, transparent 8%, #000 18%, #000 100%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 50%),
+      linear-gradient(to bottom, transparent 0%, transparent 8%, #000 18%, #000 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+}
+/* Pass 22q: w1280 about art below sec-top idx */
+@media (min-width: 961px) and (max-width: 1299px) {
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right -16px top 190px / 270px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 22%, transparent 48%),
+      linear-gradient(to bottom, transparent 0%, transparent 14%, #000 24%, #000 100%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 22%, transparent 48%),
+      linear-gradient(to bottom, transparent 0%, transparent 14%, #000 24%, #000 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+    opacity: 0.88 !important;
+  }
+}
+/* ========== Pass 23: one continuous lower paper field — end stacked bands ==========
+   Keep Pass 22 type (Newsreader titles, Marcellus brand, no gold rules).
+   Hero stays the sole stronger warm field. About→Contact share one paper.
+   Separation = spacing / rules / type. Larger margin pitch/court, clear of text.
+*/
+
+:root {
+  --bg-hero: #e5d0ae;
+  --paper: #efe6d7; /* single lower field */
+  --serif-brand: "Marcellus", "Palatino Linotype", Palatino, serif;
+  --serif-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+
+body {
+  background: var(--paper) !important;
+}
+
+.hero {
+  background-color: var(--bg-hero) !important;
+}
+
+/* Kill alternating section fills — one paper everywhere below hero */
+#about,
+#sportsquant,
+#writing,
+.close,
+footer {
+  background-color: var(--paper) !important;
+  background-image: none !important;
+}
+
+/* Single soft handoff from hero into paper (About top only) */
+#about {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-hero) 55%, var(--paper)) 0%,
+    var(--paper) 120px
+  ) !important;
+  background-color: var(--paper) !important;
+}
+
+/* No gold underline leftovers */
+.sec-top h2::after,
+.close h2::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Type locks from Pass 22 */
+.brand,
+.brand-mark h1 {
+  font-family: var(--serif-brand) !important;
+}
+#about h2,
+#sportsquant h2,
+#writing h2,
+.close h2,
+#writing h3,
+#writing .post-title,
+.cap h3,
+.caps h3 {
+  font-family: var(--serif-display) !important;
+  font-weight: 500 !important;
+}
+#about h2,
+#sportsquant h2,
+#writing h2,
+.close h2 {
+  letter-spacing: -0.03em !important;
+  color: #14100c !important;
+}
+#about .quote,
+#about .lead {
+  font-family: "Instrument Serif", "Iowan Old Style", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 30px !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* ---- Desktop: continuous right-margin linework + About pitch pocket ---- */
+@media (min-width: 1100px) {
+  #about,
+  #sportsquant,
+  #writing,
+  .close {
+    position: relative;
+    isolation: isolate;
+  }
+  #about > *,
+  #sportsquant > *,
+  #writing > *,
+  .close > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  #about .about {
+    max-width: none !important;
+    width: 100% !important;
+    padding-right: 360px !important;
+    box-sizing: border-box !important;
+  }
+  #about .copy {
+    max-width: 680px !important;
+  }
+  #about::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass21/pitch-stage.svg") right 28px top 88px / 420px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 32%, transparent 58%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 32%, transparent 58%) !important;
+  }
+
+  #sportsquant .syslead {
+    max-width: 620px !important;
+  }
+  #sportsquant::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    opacity: 0.9 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 36px top 200px / 380px auto no-repeat !important;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 52%, transparent 72%) !important;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 52%, transparent 72%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+
+  #writing .posts {
+    max-width: none !important;
+    width: 100% !important;
+  }
+  #writing::before {
+    opacity: 0 !important;
+    background-image: none !important;
+  }
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    opacity: 0.94 !important;
+    background: url("assets/bg-pass19/d-writing-header.svg") calc(100% - 110px) 44px / 420px auto no-repeat !important;
+  }
+
+  .close::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 300px auto !important;
+    background-position: calc(50% + 70px) 44% !important;
+    background-repeat: no-repeat !important;
+    opacity: 0.86 !important;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1099px) {
+  #about,
+  #sportsquant,
+  #writing,
+  .close {
+    position: relative;
+  }
+  #about .about {
+    max-width: none !important;
+    padding-right: 280px !important;
+    box-sizing: border-box !important;
+  }
+  #about .copy {
+    max-width: 600px !important;
+  }
+  #about::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.9 !important;
+    background: url("assets/bg-pass21/pitch-stage.svg") right 8px top 110px / 320px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 55%) !important;
+  }
+  #sportsquant .syslead {
+    max-width: 500px !important;
+  }
+  #sportsquant::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.86 !important;
+    background: url("assets/bg-pass21/court-stage.svg") right 16px top 230px / 280px auto no-repeat !important;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 38%, transparent 70%),
+      linear-gradient(to bottom, transparent 0%, #000 24%, #000 48%, transparent 66%) !important;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 38%, transparent 70%),
+      linear-gradient(to bottom, transparent 0%, #000 24%, #000 48%, transparent 66%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+  #writing .posts {
+    max-width: none !important;
+  }
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass19/d-writing-header.svg") calc(100% - 40px) 48px / 300px auto no-repeat !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 240px auto !important;
+    background-position: calc(50% + 50px) 46% !important;
+    opacity: 0.84 !important;
+  }
+}
+
+/* Mid desktop corridor clears */
+@media (min-width: 961px) and (max-width: 1299px) {
+  #sportsquant::after {
+    background: url("assets/bg-pass21/court-stage.svg") right 12px top 250px / 240px auto no-repeat !important;
+  }
+  #about::after {
+    background: url("assets/bg-pass21/pitch-stage.svg") right -8px top 160px / 280px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 50%),
+      linear-gradient(to bottom, transparent 0%, transparent 10%, #000 20%, #000 100%) !important;
+    mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 50%),
+      linear-gradient(to bottom, transparent 0%, transparent 10%, #000 20%, #000 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+}
+
+/* ---- 768: one paper + large margin stages ---- */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about,
+  #sportsquant,
+  #writing,
+  .close {
+    position: relative;
+    padding-bottom: 150px !important;
+    background-color: var(--paper) !important;
+  }
+  #about {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-hero) 50%, var(--paper)) 0%,
+      var(--paper) 100px
+    ) !important;
+  }
+  #about::after,
+  #sportsquant::after,
+  #writing::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #about > *,
+  #sportsquant > *,
+  #writing > *,
+  .close > * {
+    position: relative;
+    z-index: 1;
+  }
+  #about::after {
+    opacity: 0.92 !important;
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -6px bottom 16px / 480px auto no-repeat,
+      url("assets/bg-pass17/d-about-pitch.svg") right -8px top 28px / 230px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 24%,
+      transparent 44%,
+      transparent 68%,
+      #000 88%,
+      #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 24%,
+      transparent 44%,
+      transparent 68%,
+      #000 88%,
+      #000 100%
+    ) !important;
+  }
+  #sportsquant::after {
+    opacity: 0.92 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -10px bottom 14px / 500px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 48%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 48%) !important;
+  }
+  #writing .sec-top {
+    padding-right: 200px !important;
+    min-height: 88px;
+  }
+  #writing::after {
+    opacity: 0.93 !important;
+    background:
+      url("assets/bg-pass21/court-band.svg") right -8px bottom 14px / 460px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right 0 top 32px / 280px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 24%,
+      transparent 42%,
+      transparent 58%,
+      #000 80%,
+      #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 24%,
+      transparent 42%,
+      transparent 58%,
+      #000 80%,
+      #000 100%
+    ) !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/d-contact-court.svg") !important;
+    background-size: 220px auto !important;
+    background-position: calc(100% + 30px) 88% !important;
+    opacity: 0.84 !important;
+  }
+}
+
+/* ---- Mobile: same paper + readable margin stages ---- */
+@media (max-width: 720px) {
+  #about,
+  #sportsquant,
+  #writing,
+  .close {
+    position: relative;
+    padding-bottom: 170px !important;
+    background-color: var(--paper) !important;
+  }
+  #about {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-hero) 45%, var(--paper)) 0%,
+      var(--paper) 90px
+    ) !important;
+  }
+  #about::after,
+  #sportsquant::after,
+  #writing::after,
+  #writing::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #about > *,
+  #sportsquant > *,
+  #writing > *,
+  .close > * {
+    position: relative;
+    z-index: 1;
+  }
+  #about::after {
+    opacity: 0.93 !important;
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -20px bottom 10px / 380px auto no-repeat,
+      url("assets/bg-pass17/m-about-pitch.svg") right -4px top 6px / 170px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 20%,
+      transparent 36%,
+      transparent 74%,
+      #000 90%,
+      #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 20%,
+      transparent 36%,
+      transparent 74%,
+      #000 90%,
+      #000 100%
+    ) !important;
+  }
+  #sportsquant::after {
+    opacity: 0.93 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -24px bottom 8px / 400px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 38%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 38%) !important;
+  }
+  #writing .sec-top {
+    padding-right: 136px !important;
+    min-height: 70px;
+  }
+  #writing::before {
+    opacity: 0.93 !important;
+    background: url("assets/bg-pass19/m-writing-court.svg") right 2px top 2px / 140px auto no-repeat !important;
+  }
+  #writing::after {
+    opacity: 0.93 !important;
+    background: url("assets/bg-pass21/court-band.svg") right -22px bottom 8px / 380px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 40%) !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass17/m-contact-court.svg") !important;
+    background-size: 170px auto !important;
+    background-position: calc(100% + 24px) 96% !important;
+    opacity: 0.88 !important;
+  }
+  #about h2,
+  #sportsquant h2,
+  #writing h2,
+  .close h2 {
+    font-family: var(--serif-display) !important;
+    font-weight: 500 !important;
+    font-size: clamp(34px, 9.2vw, 44px) !important;
+    letter-spacing: -0.028em !important;
+  }
+}
+/* Pass 23b: clear w768 about/writing crossings */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about {
+    padding-bottom: 160px !important;
+  }
+  #about::after {
+    background:
+      url("assets/bg-pass21/pitch-band.svg") right -8px bottom 12px / 460px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 42%) !important;
+    mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 42%) !important;
+    opacity: 0.9 !important;
+  }
+  #writing::after {
+    background:
+      url("assets/bg-pass21/court-band.svg") right -8px bottom 14px / 460px auto no-repeat,
+      url("assets/bg-pass19/d-writing-header.svg") right -18px top 60px / 250px auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 24%, transparent 42%,
+      transparent 62%, #000 84%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 30%, transparent 58%) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%, #000 24%, transparent 42%,
+      transparent 62%, #000 84%, #000 100%
+    ),
+    linear-gradient(to left, #000 0%, #000 30%, transparent 58%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-composite: intersect !important;
+  }
+}

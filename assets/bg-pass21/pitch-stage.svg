@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" fill="none">
+  <!-- Full readable penalty-box stage for desktop open column -->
+  <g stroke="#2a241c" stroke-opacity="0.30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="24" width="432" height="512"/>
+    <rect x="120" y="24" width="240" height="120"/>
+    <rect x="168" y="24" width="144" height="56"/>
+    <path d="M120 144 A120 120 0 0 0 360 144"/>
+    <circle cx="240" cy="72" r="8" fill="#2a241c" fill-opacity="0.24" stroke="none"/>
+    <line x1="24" y1="280" x2="456" y2="280" stroke-opacity="0.14"/>
+    <circle cx="240" cy="280" r="70" stroke-opacity="0.18"/>
+    <circle cx="240" cy="280" r="6" fill="#2a241c" fill-opacity="0.2" stroke="none"/>
+  </g>
+</svg>

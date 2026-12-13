@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <!-- Center-circle composition for contact mid-gap -->
+  <g stroke="#2a241c" stroke-opacity="0.30" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="180" cy="180" r="150"/>
+    <circle cx="180" cy="180" r="8" fill="#2a241c" fill-opacity="0.24" stroke="none"/>
+    <line x1="180" y1="30" x2="180" y2="330"/>
+    <rect x="150" y="120" width="60" height="120" stroke-opacity="0.22"/>
+  </g>
+</svg>

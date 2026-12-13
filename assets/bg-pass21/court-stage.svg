@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" fill="none">
+  <!-- Full readable half-court stage -->
+  <g stroke="#2a241c" stroke-opacity="0.30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="24" width="432" height="372"/>
+    <rect x="144" y="24" width="192" height="160"/>
+    <circle cx="240" cy="184" r="96"/>
+    <circle cx="240" cy="48" r="8" fill="#2a241c" fill-opacity="0.24" stroke="none"/>
+    <path d="M40 24 Q240 200 440 24" stroke-opacity="0.16"/>
+    <line x1="24" y1="396" x2="456" y2="396" stroke-opacity="0.2"/>
+  </g>
+</svg>
