@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 420" fill="none">
+  <g stroke="#5a4c38" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <!-- right-edge sideline strip with the three-point arc, kept within the outer ~70px -->
+    <line x1="70" y1="10" x2="70" y2="410"/>
+    <line x1="70" y1="10" x2="90" y2="10"/>
+    <line x1="70" y1="410" x2="90" y2="410"/>
+    <path d="M90 40 A250 250 0 0 0 90 380"/>
+  </g>
+</svg>
