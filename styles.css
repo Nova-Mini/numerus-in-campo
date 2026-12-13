@@ -698,3 +698,60 @@ footer {
     text-wrap: balance;
   }
 }
+
+
+/* Background images — light photographic fields */
+#about,
+#sportsquant,
+#writing,
+.close {
+  max-width: none;
+  padding-left: max(var(--pad), calc((100% - var(--max)) / 2));
+  padding-right: max(var(--pad), calc((100% - var(--max)) / 2));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+#about {
+  background-image:
+    linear-gradient(180deg, rgba(251,250,248,0.42) 0%, rgba(251,250,248,0.22) 50%, rgba(251,250,248,0.40) 100%),
+    url("assets/bg-pitch-photo.jpg");
+}
+#sportsquant {
+  background-image:
+    linear-gradient(180deg, rgba(251,250,248,0.34) 0%, rgba(251,250,248,0.16) 45%, rgba(251,250,248,0.32) 100%),
+    url("assets/bg-pitch-photo.jpg");
+  background-position: center 35%;
+}
+#writing {
+  background-image:
+    linear-gradient(180deg, rgba(251,250,248,0.28) 0%, rgba(251,250,248,0.12) 48%, rgba(251,250,248,0.26) 100%),
+    url("assets/bg-court-photo.jpg");
+}
+.close {
+  position: relative;
+  background-image:
+    linear-gradient(180deg, rgba(251,250,248,0.36) 0%, rgba(251,250,248,0.18) 55%, rgba(251,250,248,0.40) 100%),
+    url("assets/bg-court-photo.jpg");
+  background-position: center 65%;
+}
+
+.hero {
+  background:
+    linear-gradient(180deg, rgba(251,250,248,0.10) 0%, rgba(251,250,248,0.04) 46%, rgba(251,250,248,0.16) 100%),
+    url("assets/hero_pitch_net.jpg") center / cover no-repeat;
+}
+@media (max-width: 720px) {
+  #about, #sportsquant {
+    background-position: center 42%;
+    background-size: auto 140%;
+  }
+  #writing, .close {
+    background-position: left center;
+    background-size: auto 120%;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero { background-position: center, 28% center; }
+}
