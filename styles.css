@@ -8141,3 +8141,10 @@ footer { background-image: none !important; }
     background-position: right 124px top 30px !important;
   }
 }
+
+/* ===== Pass 30b: wide screens, keep the writing header court left of 03 ===== */
+@media (min-width: 1441px) {
+  #writing::after {
+    background-position: right calc((100% - 1280px) / 2 + 124px) top 30px !important;
+  }
+}
