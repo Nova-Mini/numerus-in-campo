@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 480" fill="none">
+  <g stroke="#4a463e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <!-- top-right fragment beside the heading -->
+    <line x1="376" y1="12" x2="376" y2="150"/>
+    <line x1="318" y1="12" x2="376" y2="12"/>
+    <rect x="344" y="40" width="32" height="70"/>
+    <path d="M376 22 A120 120 0 0 0 376 140"/>
+    <!-- lower-right fragment beside the handles -->
+    <path d="M390 292 A96 96 0 0 0 390 452"/>
+    <line x1="372" y1="292" x2="372" y2="452"/>
+    <line x1="372" y1="470" x2="390" y2="470"/>
+  </g>
+</svg>

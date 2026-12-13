@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 800" fill="none">
+  <g stroke="#5a4c38" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <!-- upper-right court fragment, right of the section heading -->
+    <line x1="376" y1="14" x2="376" y2="196"/>
+    <line x1="300" y1="14" x2="376" y2="14"/>
+    <rect x="330" y="52" width="46" height="92"/>
+    <path d="M330 74 A26 26 0 0 0 330 122"/>
+    <path d="M376 30 A150 150 0 0 0 376 176"/>
+    <!-- right-edge court arc beside the list; stays right of x=352 -->
+    <path d="M390 470 A320 320 0 0 0 390 700"/>
+    <line x1="366" y1="470" x2="366" y2="700"/>
+    <line x1="366" y1="470" x2="390" y2="470"/>
+    <line x1="366" y1="700" x2="390" y2="700"/>
+  </g>
+</svg>
