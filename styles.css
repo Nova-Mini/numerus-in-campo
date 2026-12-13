@@ -832,8 +832,9 @@ footer {
     background-size: cover;
   }
   #writing, .close {
-    background-position: 62% center;
+    background-position: 40% center;
     background-size: cover;
+    background-image: url("assets/bg-court-photo-mobile.jpg");
   }
   .hero { background-position: 18% center; }
 }
