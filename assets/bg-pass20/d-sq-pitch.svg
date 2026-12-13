@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" fill="none">
+  <!-- Composed penalty-box mark for SportsQuant header-right open pocket -->
+  <g stroke="#2a241c" stroke-opacity="0.34" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="24" width="280" height="220"/>
+    <rect x="100" y="24" width="160" height="78"/>
+    <path d="M100 102 A80 80 0 0 0 260 102"/>
+    <circle cx="180" cy="48" r="6.5" fill="#2a241c" fill-opacity="0.26" stroke="none"/>
+    <line x1="40" y1="244" x2="320" y2="244" stroke-opacity="0.18"/>
+  </g>
+</svg>
