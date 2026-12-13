@@ -407,8 +407,17 @@ h2 {
   font-size: clamp(28px, 2.8vw, 36px);
   color: var(--gold-soft);
   line-height: 1;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   letter-spacing: 0.04em;
+}
+.cap .n::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin-top: 14px;
+  background: var(--gold);
+  opacity: 0.55;
 }
 
 .cap h3 {
