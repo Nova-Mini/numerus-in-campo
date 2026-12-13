@@ -7752,3 +7752,392 @@ footer {
     opacity: 0.86 !important;
   }
 }
+
+
+/* Pass 27a — from live Pass 24. Not based on pass 26h.
+   Type: DM Serif Display headings and post titles (presence kept), Marcellus brand lockup crafted.
+   SportsQuant index titles stay live Newsreader at live size.
+   Field: cleaner light ivory, same continuous lower field. Existing drawings kept. */
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("assets/fonts-pass26/DMSerifDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("assets/fonts-pass26/DMSerifDisplay-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+#about h2,
+#sportsquant h2,
+#writing h2,
+.close h2 {
+  font-family: "DM Serif Display", "Newsreader", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-variation-settings: normal !important;
+  letter-spacing: -0.004em !important;
+  text-shadow: none !important;
+  color: #16100a !important;
+}
+#writing h3,
+#writing .post-title,
+.links .val {
+  font-family: "DM Serif Display", "Newsreader", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-variation-settings: normal !important;
+  letter-spacing: 0 !important;
+  color: #16100a !important;
+}
+
+/* Brand lockup: same size, crafted to sit with the display headings */
+.brand-mark h1 {
+  letter-spacing: 0.2em !important;
+  padding-left: 0.2em !important;
+  gap: 0.36em !important;
+}
+.brand-mark .bm-main { letter-spacing: 0.2em !important; }
+.brand-mark .bm-mid {
+  font-family: "DM Serif Display", serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: 0.62em !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: #6b4a1a !important;
+}
+.brand-rule {
+  width: min(300px, 58vw) !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(107,74,26,0.12) 6%, rgba(107,74,26,0.75) 50%, rgba(107,74,26,0.12) 94%, transparent 100%) !important;
+}
+.brand-diamond {
+  border-color: #6b4a1a !important;
+}
+
+/* cleaner light ivory field, one continuous lower field */
+:root { --paper: #f6f1e7; }
+body { background: #f6f1e7 !important; }
+#about,
+#sportsquant,
+#writing,
+.close,
+footer {
+  background-color: #f6f1e7 !important;
+}
+#about {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, #e5d0ae 45%, #f6f1e7) 0%, #f6f1e7 150px),
+    radial-gradient(80% 70% at 100% 0%, rgba(176, 138, 82, 0.10), transparent 60%) !important;
+}
+#sportsquant,
+#writing {
+  background-image:
+    radial-gradient(70% 60% at 100% 10%, rgba(176, 138, 82, 0.09), transparent 60%) !important;
+}
+.close {
+  background-image:
+    radial-gradient(60% 80% at 55% 50%, rgba(176, 138, 82, 0.10), transparent 65%) !important;
+}
+footer { background-image: none !important; }
+
+/* warm accents, readable */
+.cta a { color: #5a3f14 !important; border-color: #6b4a1a !important; }
+.sub, .syslead, .copy p, #about .copy p, .research p, .cap p, .close p { color: #4b3d2e !important; }
+
+/* p27c: complete pitch in the About margin, clear of 01 and the copy; writing keeps live header court */
+@media (min-width: 1200px) {
+  #about::after {
+    background-image: url("assets/bg-pass27/pitch-full.svg") !important;
+    background-size: auto 470px !important;
+    background-position: right 140px top 128px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+}
+
+/* p27d: complete court in the open centre of Contact, desktop only */
+@media (min-width: 1200px) {
+  .close::before {
+    background-image: url("assets/bg-pass27/court-full.svg") !important;
+    background-size: auto 400px !important;
+    background-position: 52% center !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+}
+
+/* p27e: existing line drawings read crisper and a little darker, same positions */
+#about::after, #sportsquant::after, #writing::before, #writing::after, .close::before {
+  filter: contrast(1.35) !important;
+}
+
+
+/* ===== Pass 28a: complete pitch/court drawings on tablet and mobile ===== */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about::before, #sportsquant::before, #writing::before { background-image: none !important; }
+  #about::after {
+    background-image: url("assets/bg-pass27/pitch-wide.svg") !important;
+    background-size: auto 150px !important;
+    background-position: right 50px bottom 14px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+  #sportsquant::after {
+    background-image: url("assets/bg-pass27/pitch-wide.svg") !important;
+    background-size: auto 164px !important;
+    background-position: right 50px bottom 14px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+  #writing::after {
+    background-image: url("assets/bg-pass27/court-wide.svg") !important;
+    background-size: auto 150px !important;
+    background-position: right 50px bottom 14px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass27/court-full.svg") !important;
+    background-size: auto 300px !important;
+    background-position: right 56px bottom 24px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  #about::before, #sportsquant::before { background-image: none !important; }
+  #about::after {
+    background-image: url("assets/bg-pass27/pitch-wide.svg") !important;
+    background-size: auto 124px !important;
+    background-position: center bottom 16px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+  #sportsquant::after {
+    background-image: url("assets/bg-pass27/pitch-wide.svg") !important;
+    background-size: auto 140px !important;
+    background-position: center bottom 16px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+  #writing::before {
+    background-image: url("assets/bg-pass27/court-full.svg") !important;
+    background-size: auto 118px !important;
+    background-position: right 22px top 22px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #writing::after {
+    background-image: url("assets/bg-pass27/court-wide.svg") !important;
+    background-size: auto 118px !important;
+    background-position: center bottom 16px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass27/court-full.svg") !important;
+    background-size: auto 250px !important;
+    background-position: right 28px bottom 22px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+/* p28b: put a complete court back in the tablet writing header, enlarge the mobile writing header court, add a complete pitch beside the mobile portrait */
+@media (min-width: 721px) and (max-width: 960px) {
+  #writing::before {
+    background-image: url("assets/bg-pass27/court-full.svg") !important;
+    background-size: auto 150px !important;
+    background-position: right 48px top 18px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #writing::after {
+    background-image: url("assets/bg-pass27/court-wide.svg") !important;
+  }
+}
+@media (max-width: 720px) {
+  #writing::before {
+    background-image: url("assets/bg-pass27/court-wide.svg") !important;
+    background-size: auto 84px !important;
+    background-position: right 16px top 30px !important;
+  }
+  #about::before {
+    background-image: url("assets/bg-pass27/pitch-full.svg") !important;
+    background-size: auto 176px !important;
+    background-position: right 14px top 196px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+/* ===== Pass 29a: 768 drawings larger and stronger; Contact rule stops before the court ===== */
+@media (min-width: 721px) and (max-width: 960px) {
+  #about::after {
+    background-image: url("assets/bg-pass29/pitch-wide.svg") !important;
+    background-size: auto 172px !important;
+    background-position: right 56px bottom 12px !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #sportsquant::after {
+    background-image: url("assets/bg-pass29/pitch-wide.svg") !important;
+    background-size: auto 196px !important;
+    background-position: right 56px bottom 12px !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #writing::before {
+    background-image: url("assets/bg-pass29/court-wide.svg") !important;
+    background-size: auto 104px !important;
+    background-position: right 40px top 26px !important;
+  }
+  #writing::after {
+    background-image: url("assets/bg-pass29/court-wide.svg") !important;
+    background-size: auto 172px !important;
+    background-position: right 50px bottom 12px !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass29/court-full.svg") !important;
+  }
+  /* The rule under @Congci911 ends before the court on the right */
+  .close .links .block + .block {
+    border-top-color: transparent !important;
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--ink) 16%, transparent), color-mix(in srgb, var(--ink) 16%, transparent)) !important;
+    background-repeat: no-repeat !important;
+    background-position: left top !important;
+    background-size: calc(100% - 236px) 1px !important;
+  }
+}
+
+/* ===== Pass 29b: desktop and 961-1199 get complete drawings that sit clear of the header rules ===== */
+@media (min-width: 1200px) {
+  #writing::after {
+    background-image: url("assets/bg-pass29/court-wide.svg") !important;
+    background-size: auto 128px !important;
+    background-position: right 120px top 44px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #sportsquant::after {
+    background-image: url("assets/bg-pass29/court-full.svg") !important;
+    background-size: auto 204px !important;
+    background-position: right 96px top 236px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1199px) {
+  #about::before { background-image: none !important; }
+  #about::after {
+    background-image: url("assets/bg-pass29/pitch-full.svg") !important;
+    background-size: auto 340px !important;
+    background-position: right 40px top 196px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #sportsquant::after {
+    background-image: url("assets/bg-pass29/court-full.svg") !important;
+    background-size: auto 176px !important;
+    background-position: right 56px top 190px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #writing::after {
+    background-image: url("assets/bg-pass29/court-wide.svg") !important;
+    background-size: auto 92px !important;
+    background-position: right 56px top 40px !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .close::before {
+    background-image: url("assets/bg-pass29/court-full.svg") !important;
+    background-size: auto 280px !important;
+    background-position: 58% center !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+/* ===== Pass 29c: keep rules and index numbers off the drawings ===== */
+@media (min-width: 1200px) {
+  #about .sec-top {
+    border-bottom-color: transparent !important;
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--ink) 16%, transparent), color-mix(in srgb, var(--ink) 16%, transparent)) !important;
+    background-repeat: no-repeat !important;
+    background-position: left bottom !important;
+    background-size: calc(100% - 400px) 1px !important;
+  }
+  #sportsquant::after {
+    background-size: auto 188px !important;
+    background-position: right 96px top 228px !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1199px) {
+  #writing::after {
+    background-position: right 112px top 40px !important;
+  }
+}
+@media (min-width: 961px) and (max-width: 1040px) {
+  #sportsquant::after {
+    background-size: auto 160px !important;
+    background-position: right 56px top 180px !important;
+  }
+}
+@media (min-width: 1041px) and (max-width: 1199px) {
+  #sportsquant::after {
+    background-size: auto 164px !important;
+    background-position: right 56px top 202px !important;
+  }
+}
+
+/* ===== Pass 30a: full-width About header rule, pitch fully below it; larger desktop SportsQuant and writing courts ===== */
+@media (min-width: 1200px) {
+  #about .sec-top {
+    border-bottom-color: color-mix(in srgb, var(--line) 85%, transparent) !important;
+    background-image: none !important;
+  }
+  #about::after {
+    background-size: auto 366px !important;
+    background-position: right 96px top 236px !important;
+  }
+  #sportsquant::after {
+    background-image: url("assets/bg-pass29/court-wide.svg") !important;
+    background-size: auto 164px !important;
+    background-position: right 96px top 222px !important;
+  }
+  #writing::after {
+    background-size: auto 150px !important;
+    background-position: right 124px top 30px !important;
+  }
+}
