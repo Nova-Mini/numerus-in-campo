@@ -201,6 +201,10 @@ button:focus-visible {
 /* Hero — centered, spacious; background layered later */
 .hero {
   position: relative;
+  /* Full-bleed: the generic section max-width left pale side gutters above 1440px */
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
   min-height: min(92vh, 860px);
   display: flex;
   align-items: center;
@@ -652,9 +656,8 @@ h2 {
 .links .block + .block { margin-top: 28px; }
 
 footer {
-  max-width: calc(var(--max) + 2 * var(--pad));
-  margin: 0 auto;
-  padding: 24px var(--pad) 40px;
+  /* Full-bleed background above 1440px; side padding keeps the text aligned with the sections */
+  padding: 24px max(var(--pad), calc((100% - var(--max)) / 2)) 40px;
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
